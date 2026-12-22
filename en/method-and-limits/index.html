@@ -1,0 +1,562 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta
+      http-equiv="Content-Security-Policy"
+      content="default-src 'self'; script-src 'self'; style-src 'self' 'sha256-fQT4kmMc0DsB3qda5YdwGhi+ce8TsBG8ZhtdNP/z5yw='; style-src-attr 'unsafe-inline'; img-src 'self' data:; font-src 'self'; connect-src 'self' https://monespace.certimens.fr; worker-src 'self' blob:; child-src 'self' blob:; form-action 'self' mailto:; base-uri 'self'; object-src 'none'"
+    />
+    <meta name="theme-color" content="#1E293B" />
+    <title>Method and limits of the Certimens score</title>
+    <meta name="description" content="One score out of 100 across five dimensions: what it measures, what escapes it, its known reliability, the student's recourse and how teachers should use it." />
+    <link rel="canonical" href="https://certimens.fr/en/method-and-limits/" />
+    <!-- Language versions. x-default points to the French pages: French is the
+         site's default language; certimens.com is meant to redirect here, to /en/ (see the README). -->
+    <link rel="alternate" hreflang="fr" href="https://certimens.fr/methode-et-limites/" />
+    <link rel="alternate" hreflang="en" href="https://certimens.fr/en/method-and-limits/" />
+    <link rel="alternate" hreflang="x-default" href="https://certimens.fr/methode-et-limites/" />
+
+    <meta property="og:type" content="website" />
+    <meta property="og:site_name" content="Certimens" />
+    <meta property="og:locale" content="en_GB" />
+    <meta property="og:locale:alternate" content="fr_FR" />
+    <meta property="og:url" content="https://certimens.fr/en/method-and-limits/" />
+    <meta property="og:title" content="Method and limits of the Certimens score" />
+    <meta property="og:description" content="One score out of 100 across five dimensions: what it measures, what escapes it, its known reliability, the student's recourse and how teachers should use it." />
+    <meta property="og:image" content="https://certimens.fr/assets/img/og-en.jpg" />
+    <meta property="og:image:width" content="1200" />
+    <meta property="og:image:height" content="630" />
+    <meta property="og:image:alt" content="Certimens — Certify the mind, not just the text" />
+    <!-- Visuel de partage 1200×630, dans la langue de la page : « summary_large_image »
+         l'affiche en grand sur LinkedIn, X et les messageries. -->
+    <meta name="twitter:card" content="summary_large_image" />
+
+    <link rel="icon" href="/assets/img/favicon-32.png" sizes="32x32" />
+    <link rel="apple-touch-icon" href="/assets/img/apple-touch-icon.png" />
+
+    <link
+      rel="preload"
+      href="/assets/fonts/plus-jakarta-sans-latin-500-normal.woff2"
+      as="font"
+      type="font/woff2"
+      crossorigin
+    />
+    <link
+      rel="preload"
+      href="/assets/fonts/plus-jakarta-sans-latin-800-normal.woff2"
+      as="font"
+      type="font/woff2"
+      crossorigin
+    />
+    <link rel="stylesheet" href="/assets/css/style.css" />
+    <noscript><link rel="stylesheet" href="/assets/css/noscript.css" /></noscript>
+  </head>
+
+  <body>
+    <a class="skip-link" href="#main">Skip to main content</a>
+
+    <header class="site-header">
+      <div class="container site-header__inner">
+        <a class="site-logo" href="/en/" aria-label="Certimens — home">
+          <img src="/assets/img/logo-128.png" alt="" width="128" height="128" />
+          <span class="site-logo__name">Certimens</span>
+        </a>
+
+
+        <nav class="site-nav" id="site-nav" aria-label="Main navigation">
+          <ul>
+            <li class="nav-item">
+              <button
+                class="nav-menu__trigger"
+                type="button"
+                aria-expanded="false"
+                aria-controls="menu-solutions"
+              >
+                Solutions
+                <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m5 9 7 7 7-7" /></svg>
+              </button>
+              <ul class="nav-menu" id="menu-solutions">
+                <li>
+                  <a href="/en/#certification">
+                    <span class="nav-menu__ico">
+                      <svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 21h18M4 21V10l8-5 8 5v11M9 21v-6h6v6" /></svg>
+                    </span>
+                    <span class="nav-menu__txt">
+                      <b>Universities &amp; governance</b>
+                      <span>Protect the value of your degrees</span>
+                    </span>
+                  </a>
+                </li>
+                <li>
+                  <a href="/en/teachers/">
+                    <span class="nav-menu__ico">
+                      <svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="2" y="4" width="20" height="13" rx="2" /><path d="M8 21h8M12 17v4M7 12l3-3 2.5 2.5L17 7" /></svg>
+                    </span>
+                    <span class="nav-menu__txt">
+                      <b>Teachers &amp; markers</b>
+                      <span>The proof arrives with the paper</span>
+                    </span>
+                  </a>
+                </li>
+                <li>
+                  <a href="/en/students/">
+                    <span class="nav-menu__ico">
+                      <svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z" /><path d="m9 12 2 2 4-4" /></svg>
+                    </span>
+                    <span class="nav-menu__txt">
+                      <b>Students</b>
+                      <span>Your writing stays yours</span>
+                    </span>
+                  </a>
+                </li>
+                <li>
+                  <a href="/en/it-dpo/">
+                    <span class="nav-menu__ico">
+                      <svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3l7 3v5c0 4.5-3 8-7 10-4-2-7-5.5-7-10V6z" /><path d="m9 12 2 2 4-4" /></svg>
+                    </span>
+                    <span class="nav-menu__txt">
+                      <b>IT &amp; DPO</b>
+                      <span>Data flows, hosting, retention</span>
+                    </span>
+                  </a>
+                </li>
+                <li>
+                  <a href="/en/pilot-programme/">
+                    <span class="nav-menu__ico">
+                      <svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 22V3M5 4h13l-2.5 4L18 12H5" /></svg>
+                    </span>
+                    <span class="nav-menu__txt">
+                      <b>University pilot programme</b>
+                      <span>Roll out Certimens on a first assessment</span>
+                    </span>
+                  </a>
+                </li>
+              </ul>
+            </li>
+            <li><a href="/en/#expertise">Our approach</a></li>
+            <li><a href="/plugins/en/">Plugins</a></li>
+            <li><a href="/en/contact/">Contact</a></li>
+          </ul>
+
+            <div class="nav-actions">
+              <a class="nav-actions__login" href="https://monespace.certimens.fr/">Sign in</a>
+              <a class="btn btn--primary btn--sm nav-actions__cta" href="/en/contact/">Request a demo</a>
+            </div>
+        </nav>
+
+        <a class="site-lang" href="/methode-et-limites/" lang="fr" hreflang="fr" aria-label="FR — Basculer en français">FR</a>
+        <button
+          class="nav-toggle"
+          type="button"
+          aria-label="Open the menu"
+          aria-expanded="false"
+          aria-controls="site-nav"
+        >
+          <svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true">
+            <line x1="3" y1="6" x2="21" y2="6" />
+            <line x1="3" y1="12" x2="21" y2="12" />
+            <line x1="3" y1="18" x2="21" y2="18" />
+          </svg>
+        </button>
+
+      </div>
+    </header>
+
+    <main id="main">
+      <section class="page-hero">
+        <div class="container">
+          <span class="eyebrow">Method and limits</span>
+          <h1>What the score says,<br />and what it does not.</h1>
+          <p>The Certimens score is an indication of how a document was written. It is not a mark, not proof of fraud and not proof of honesty: it helps decide where a conversation with the student is worthwhile.</p>
+        </div>
+      </section>
+      <section class="section" id="measure">
+        <div class="container">
+          <div class="section-head">
+            <h2 class="section-title">One score out of 100, five dimensions</h2>
+            <p>Each dimension is assessed session by session; the whole is then weighted by the share of the text typed at the keyboard.</p>
+          </div>
+
+          <table class="data-table" role="table">
+            <caption>The five dimensions and their weight</caption>
+            <thead role="rowgroup">
+              <tr role="row">
+                <th role="columnheader" scope="col">Dimension</th>
+                <th role="columnheader" scope="col">Weight</th>
+                <th role="columnheader" scope="col">What it says</th>
+              </tr>
+            </thead>
+            <tbody role="rowgroup">
+              <tr role="row">
+                <th role="rowheader" scope="row">Text composed, not copied out</th>
+                <td role="cell" data-label="Weight">58</td>
+                <td role="cell" data-label="What it says">An estimate: was the text typed with pauses for thought and rewriting, or in one go?</td>
+              </tr>
+              <tr role="row">
+                <th role="rowheader" scope="row">Text typed, not pasted</th>
+                <td role="cell" data-label="Weight">15</td>
+                <td role="cell" data-label="What it says">How much arrived through the keyboard?</td>
+              </tr>
+              <tr role="row">
+                <th role="rowheader" scope="row">Bursts and silences</th>
+                <td role="cell" data-label="Weight">13</td>
+                <td role="cell" data-label="What it says">Is the rhythm that of a human hand?</td>
+              </tr>
+              <tr role="row">
+                <th role="rowheader" scope="row">Typing unevenness</th>
+                <td role="cell" data-label="Weight">9</td>
+                <td role="cell" data-label="What it says">Do the gaps between keys vary?</td>
+              </tr>
+              <tr role="row">
+                <th role="rowheader" scope="row">Short silences (1 to 3 s)</th>
+                <td role="cell" data-label="Weight">5</td>
+                <td role="cell" data-label="What it says">Are there micro-pauses?</td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+      </section>
+      <section class="section section--soft" id="bands">
+        <div class="container container--narrow">
+          <div class="section-head">
+            <h2 class="section-title">Three reading bands</h2>
+          </div>
+
+          <ul class="bands">
+            <li><span class="verdict verdict--ok">Authentic</span> <span>70 and above</span></li>
+            <li><span class="verdict verdict--warn">Doubtful</span> <span>40 to 69</span></li>
+            <li><span class="verdict verdict--danger">Alert</span> <span>below 40</span></li>
+          </ul>
+
+          <p>The “Authentic” band is withheld, without the score changing, in five cases:</p>
+
+          <ul class="plain-list">
+            <li>the server could not count the text of the document handed in</li>
+            <li>the typed text is estimated as copied out for a large part, or over one long passage</li>
+            <li>some of the measurements did not reach the server</li>
+            <li>text appeared that no measured gesture explains</li>
+            <li>pastes may explain a large part of the document</li>
+          </ul>
+
+          <p>Nor is it granted when the typed text is too short to estimate copying out.</p>
+        </div>
+      </section>
+      <section class="section" id="out-of-scope">
+        <div class="container">
+          <div class="section-head">
+            <h2 class="section-title">What the score does not measure</h2>
+          </div>
+
+          <div class="grid-3">
+            <article class="card">
+              <h3>Not the quality of the text</h3>
+              <p>Neither its quality, nor its accuracy, nor its originality. That remains the marker's reading.</p>
+            </article>
+            <article class="card">
+              <h3>Not the use of an AI</h3>
+              <p>The score never says that a text comes from an AI. It says how the document was written.</p>
+            </article>
+            <article class="card">
+              <h3>Not identity</h3>
+              <p>It does not say who was at the keyboard. Someone else writing in the student's place is still a human hand.</p>
+            </article>
+          </div>
+
+          <h3 class="block-title">What can escape it</h3>
+
+          <ul class="plain-list">
+            <li><strong>Where a text retyped by hand came from.</strong> The measurement sees copying out, not what is copied: a personal draft written up neatly has the same shape as a generated text</li>
+            <li><strong>A second screen or a phone.</strong> The agent only sees the document</li>
+            <li><strong>An imitation.</strong> A device that simulates typing, or staged copying out, can obtain a high score</li>
+            <li><strong>Forged measurements.</strong> They come from the student's machine: the server spots inconsistencies, not every forgery</li>
+            <li><strong>A different text handed in.</strong> The link between the measurement and the document handed in is partial, and rests mostly on the amount of text</li>
+          </ul>
+        </div>
+      </section>
+      <section class="section section--soft" id="reliability">
+        <div class="container">
+          <div class="section-head">
+            <h2 class="section-title">What is known of its reliability</h2>
+            <p>The calculation is deterministic: the same measurements always give the same score, and nothing learns once in service. The copying estimate uses a simple statistical model (logistic regression), whose coefficients were fitted once on a public research corpus, never on papers by our clients' students.</p>
+          </div>
+
+          <table class="data-table" role="table">
+            <caption>Results on the replayed corpus</caption>
+            <thead role="rowgroup">
+              <tr role="row">
+                <th role="columnheader" scope="col">Replayed texts</th>
+                <th role="columnheader" scope="col">Authentic</th>
+                <th role="columnheader" scope="col">Doubtful</th>
+                <th role="columnheader" scope="col">Alert</th>
+                <th role="columnheader" scope="col">Median score</th>
+              </tr>
+            </thead>
+            <tbody role="rowgroup">
+              <tr role="row">
+                <th role="rowheader" scope="row">2,915 compositions</th>
+                <td role="cell" data-label="Authentic">96.8%</td>
+                <td role="cell" data-label="Doubtful">3.2%</td>
+                <td role="cell" data-label="Alert">0%</td>
+                <td role="cell" data-label="Median score">97</td>
+              </tr>
+              <tr role="row">
+                <th role="rowheader" scope="row">500 copied-out texts</th>
+                <td role="cell" data-label="Authentic">19%</td>
+                <td role="cell" data-label="Doubtful">79%</td>
+                <td role="cell" data-label="Alert">2%</td>
+                <td role="cell" data-label="Median score">61</td>
+              </tr>
+            </tbody>
+          </table>
+
+          <p>A few honest compositions therefore fall into the “Doubtful” band, and about <strong>one copied-out text in four is not recognised</strong> as such.</p>
+
+          <p class="note-box"><strong>These figures are not a guaranteed error rate.</strong> The corpus is in English, written by paid adults, on thirty-minute essays, and the model was tuned on those same texts. Nothing has yet been validated on dissertations, on code or on texts in French, and nothing was measured beyond 8,000 characters.</p>
+        </div>
+      </section>
+      <section class="section" id="caution">
+        <div class="container container--narrow">
+          <div class="section-head">
+            <h2 class="section-title">Situations to read with caution</h2>
+            <p>A low score often has an ordinary explanation.</p>
+          </div>
+
+          <ul class="plain-list">
+            <li><strong>A short text.</strong> A few lines draw no profile: we recommend at least 1,500 to 2,000 characters</li>
+            <li><strong>A draft written up neatly, a long quotation, pasted appendices.</strong> The score drops without any cheating</li>
+            <li><strong>Work started before the agent, suspended measurement, a co-author.</strong> The corresponding text appears to have arrived without typing</li>
+            <li><strong>Microsoft Word.</strong> Two dimensions are not measured there: the score is established on 86 points, then scaled to 100, and the certificate says so</li>
+            <li><strong>A motor disability, voice dictation, assistive technology.</strong> The rhythm is atypical; measurement can be switched off, with no reason to give</li>
+          </ul>
+
+          <p class="note-box">Where the stakes are high, for a degree or a board, add a supervised exam or an interview. <a href="/en/teachers/#exam">Exam mode</a>, in beta, goes with a supervised exam sat in a room without replacing it: its journal of exits is read beside the certificate, does not enter the score and does not prove cheating.</p>
+        </div>
+      </section>
+      <section class="section section--soft" id="teachers">
+        <div class="container">
+          <div class="section-head">
+            <h2 class="section-title">For teachers: a conversation before any decision</h2>
+            <p>No adverse consequence is decided on the certificate alone.</p>
+          </div>
+
+          <ol class="steps steps--4">
+            <li class="step">
+              <b class="step__num">1</b>
+              <div class="step__rule" aria-hidden="true"></div>
+              <h3>Read it all</h3>
+              <p>The composition, the coverage, the signals, and not just the colour. Is an ordinary explanation enough?</p>
+            </li>
+            <li class="step">
+              <b class="step__num">2</b>
+              <div class="step__rule" aria-hidden="true"></div>
+              <h3>Inform</h3>
+              <p>Write to the student: the paper concerned, what raises a question, the elements you rely on.</p>
+            </li>
+            <li class="step">
+              <b class="step__num">3</b>
+              <div class="step__rule" aria-hidden="true"></div>
+              <h3>Talk</h3>
+              <p>An interview on content and method: outline, sources, choices, rephrasing a passage.</p>
+            </li>
+            <li class="step">
+              <b class="step__num">4</b>
+              <div class="step__rule" aria-hidden="true"></div>
+              <h3>Decide</h3>
+              <p>Assess the paper on its content and on the conversation, never on the score, and keep a record the student has reviewed.</p>
+            </li>
+          </ol>
+
+          <p class="note-box">To avoid: presenting the certificate as proof, asking the student to prove they did not cheat, comparing their score with someone else's, asking about their health.</p>
+        </div>
+      </section>
+      <section class="section" id="recourse">
+        <div class="container container--narrow">
+          <div class="section-head">
+            <h2 class="section-title">For students: your recourse</h2>
+          </div>
+
+          <ul class="checklist">
+            <li><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m5 12 5 5L20 7" /></svg><span><strong>See.</strong> Once the deadline has passed, you read your score and your report; your personal export contains your measurements at any time</span></li>
+            <li><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m5 12 5 5L20 7" /></svg><span><strong>Explain yourself.</strong> Ask to talk with your teacher, and show your drafts, your sources or your version history</span></li>
+            <li><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m5 12 5 5L20 7" /></svg><span><strong>Challenge.</strong> No sanction can rest on the score alone; the procedure is your institution's</span></li>
+            <li><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m5 12 5 5L20 7" /></svg><span><strong>Exercise your rights</strong> over your data with your institution, then refer to the CNIL, the French data protection authority, if the answer is not satisfactory</span></li>
+          </ul>
+
+          <p class="note-box"><strong>Who sees what.</strong> The signals and the context facts computed from the measurement are shown to whoever assesses the work and to administrators, not to the student or to the readers of a public document. The student's report tells them when some measurements could not be verified, and their data export contains everything.</p>
+
+          <p><strong>Personal account, with no institution.</strong> A document's score and report are only produced once its author has closed it. Closing is final: no further upload, no further measurement, no handing in to an assignment. So nobody can train against the score by correcting the same document. A new document can always be started, within a limit of ten closures a month.</p>
+        </div>
+      </section>
+      <section class="section section--bridge">
+        <div class="container">
+          <div class="cta-band">
+            <h2>See a certificate, line by line</h2>
+            <p>Three annotated examples: a composition, a page copied out by hand, a paste.</p>
+            <div class="cta-band__actions">
+              <a class="btn btn--primary" href="/en/sample-certificate/">Read the examples</a>
+              <a class="btn btn--ghost" href="/en/contact/">Write to us</a>
+            </div>
+          </div>
+        </div>
+      </section>
+    </main>
+
+    <footer class="site-footer">
+      <div class="container">
+        <div class="site-footer__grid">
+          <div class="site-footer__brand">
+            <p class="site-footer__mark">
+              <img src="/assets/img/logo-128.png" alt="" width="128" height="128" />
+              <b>Certimens</b>
+            </p>
+            <p>
+              The first certification infrastructure for human cognitive effort
+              in higher education.
+            </p>
+          </div>
+
+          <div>
+            <h2>Solutions by profile</h2>
+            <ul>
+              <li><a href="/en/#certification">Universities &amp; governance</a></li>
+              <li><a href="/en/teachers/">Teachers &amp; markers</a></li>
+              <li><a href="/en/students/">Student space</a></li>
+              <li><a href="/en/it-dpo/">IT &amp; DPO</a></li>
+              <li><a href="/en/pilot-programme/">University pilot programme</a></li>
+            </ul>
+          </div>
+
+          <div>
+            <h2>Product &amp; approach</h2>
+            <ul>
+              <li><a href="/en/#steps">How it works</a></li>
+              <li><a href="/en/#expertise">Our approach &amp; the Certimens score</a></li>
+              <li><a aria-current="page" href="/en/method-and-limits/">Method and limits</a></li>
+              <li><a href="/en/sample-certificate/">Annotated certificate</a></li>
+              <li><a href="/en/which-tool/">Which tool for which assignment</a></li>
+              <li><a href="/en/#security">Security, IT &amp; LTI architecture</a></li>
+              <li><a href="/en/#faq">FAQ</a></li>
+              <li><a href="/plugins/en/">Plugins</a></li>
+              <li><a href="https://monespace.certimens.fr/">Sign in to the dashboard</a></li>
+              <li><a href="/en/contact/">Contact</a></li>
+            </ul>
+          </div>
+
+          <div>
+            <h2>Legal &amp; compliance</h2>
+            <ul>
+              <li><a href="/en/legal-notice/">Legal notice</a></li>
+              <li><a href="/en/privacy-policy/">Privacy policy &amp; GDPR</a></li>
+              <li><a href="/en/accessibility/">Accessibility: partially compliant</a></li>
+              <li><a href="/en/site-map/">Site map</a></li>
+            </ul>
+          </div>
+        </div>
+
+        <div class="site-footer__bottom">
+          © 2027 Certimens – All rights reserved. Platform and data hosted in France, at OVHcloud.
+          · <a href="/methode-et-limites/" lang="fr" hreflang="fr">Version française</a>
+        </div>
+      </div>
+    </footer>
+
+    <!-- Données structurées (schema.org) : identité de l'éditeur et fil
+         d'Ariane, pour que la page soit rattachée à la marque dans les
+         résultats de recherche. -->
+    <script type="application/ld+json">
+      {
+        "@context": "https://schema.org",
+        "@graph": [
+          {
+            "@type": "Organization",
+            "@id": "https://certimens.fr/#organization",
+            "name": "Certimens",
+            "url": "https://certimens.fr/",
+            "logo": {
+              "@type": "ImageObject",
+              "@id": "https://certimens.fr/#logo",
+              "url": "https://certimens.fr/assets/img/logo.png",
+              "contentUrl": "https://certimens.fr/assets/img/logo.png",
+              "width": 300,
+              "height": 300,
+              "caption": "Certimens"
+            },
+            "image": {
+              "@id": "https://certimens.fr/#logo"
+            },
+            "description": "The first certification infrastructure for human cognitive effort in higher education.",
+            "email": "contact@certimens.fr",
+            "sameAs": [
+              "https://github.com/Certimens"
+            ],
+            "contactPoint": {
+              "@type": "ContactPoint",
+              "@id": "https://certimens.fr/#contact",
+              "contactType": "customer support",
+              "email": "contact@certimens.fr",
+              "availableLanguage": [
+                "fr",
+                "en"
+              ]
+            }
+          },
+          {
+            "@type": "WebSite",
+            "@id": "https://certimens.fr/#website",
+            "url": "https://certimens.fr/",
+            "name": "Certimens",
+            "description": "The first certification infrastructure for human cognitive effort in higher education.",
+            "publisher": {
+              "@id": "https://certimens.fr/#organization"
+            },
+            "inLanguage": [
+              "fr-FR",
+              "en-GB"
+            ]
+          },
+          {
+            "@type": "WebPage",
+            "@id": "https://certimens.fr/en/method-and-limits/#webpage",
+            "url": "https://certimens.fr/en/method-and-limits/",
+            "name": "Method and limits of the Certimens score",
+            "description": "One score out of 100 across five dimensions: what it measures, what escapes it, its known reliability, the student's recourse and how teachers should use it.",
+            "isPartOf": {
+              "@id": "https://certimens.fr/#website"
+            },
+            "about": {
+              "@id": "https://certimens.fr/#organization"
+            },
+            "primaryImageOfPage": {
+              "@id": "https://certimens.fr/#logo"
+            },
+            "inLanguage": "en-GB",
+            "breadcrumb": {
+              "@id": "https://certimens.fr/en/method-and-limits/#breadcrumb"
+            }
+          },
+          {
+            "@type": "BreadcrumbList",
+            "@id": "https://certimens.fr/en/method-and-limits/#breadcrumb",
+            "itemListElement": [
+              {
+                "@type": "ListItem",
+                "position": 1,
+                "name": "Home",
+                "item": "https://certimens.fr/en/"
+              },
+              {
+                "@type": "ListItem",
+                "position": 2,
+                "name": "Method and limits",
+                "item": "https://certimens.fr/en/method-and-limits/"
+              }
+            ]
+          }
+        ]
+      }
+    </script>
+
+    <script src="/assets/js/site.js" defer></script>
+  </body>
+</html>

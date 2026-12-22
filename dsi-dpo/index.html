@@ -1,0 +1,583 @@
+<!DOCTYPE html>
+<html lang="fr">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta
+      http-equiv="Content-Security-Policy"
+      content="default-src 'self'; script-src 'self'; style-src 'self' 'sha256-fQT4kmMc0DsB3qda5YdwGhi+ce8TsBG8ZhtdNP/z5yw='; style-src-attr 'unsafe-inline'; img-src 'self' data:; font-src 'self'; connect-src 'self' https://monespace.certimens.fr; worker-src 'self' blob:; child-src 'self' blob:; form-action 'self' mailto:; base-uri 'self'; object-src 'none'"
+    />
+    <meta name="theme-color" content="#1E293B" />
+    <title>DSI &amp; DPO : flux de données, hébergement, durées — Certimens</title>
+    <meta name="description" content="Ce qui quitte le poste de l'étudiant, l'hébergeur et les tiers, les durées de conservation, la connexion, les webhooks et la sécurité." />
+    <link rel="canonical" href="https://certimens.fr/dsi-dpo/" />
+    <!-- Versions linguistiques. x-default renvoie vers le français : c'est la
+         langue par défaut du site ; certimens.com doit rediriger vers /en/ (voir le README). -->
+    <link rel="alternate" hreflang="fr" href="https://certimens.fr/dsi-dpo/" />
+    <link rel="alternate" hreflang="en" href="https://certimens.fr/en/it-dpo/" />
+    <link rel="alternate" hreflang="x-default" href="https://certimens.fr/dsi-dpo/" />
+
+    <meta property="og:type" content="website" />
+    <meta property="og:site_name" content="Certimens" />
+    <meta property="og:locale" content="fr_FR" />
+    <meta property="og:locale:alternate" content="en_GB" />
+    <meta property="og:url" content="https://certimens.fr/dsi-dpo/" />
+    <meta property="og:title" content="DSI &amp; DPO : flux de données, hébergement, durées — Certimens" />
+    <meta property="og:description" content="Ce qui quitte le poste de l'étudiant, l'hébergeur et les tiers, les durées de conservation, la connexion, les webhooks et la sécurité." />
+    <meta property="og:image" content="https://certimens.fr/assets/img/og-fr.jpg" />
+    <meta property="og:image:width" content="1200" />
+    <meta property="og:image:height" content="630" />
+    <meta property="og:image:alt" content="Certimens — Certifier l’esprit, pas seulement le texte" />
+    <!-- Visuel de partage 1200×630, dans la langue de la page : « summary_large_image »
+         l'affiche en grand sur LinkedIn, X et les messageries. -->
+    <meta name="twitter:card" content="summary_large_image" />
+
+    <link rel="icon" href="/assets/img/favicon-32.png" sizes="32x32" />
+    <link rel="apple-touch-icon" href="/assets/img/apple-touch-icon.png" />
+
+    <link
+      rel="preload"
+      href="/assets/fonts/plus-jakarta-sans-latin-500-normal.woff2"
+      as="font"
+      type="font/woff2"
+      crossorigin
+    />
+    <link
+      rel="preload"
+      href="/assets/fonts/plus-jakarta-sans-latin-800-normal.woff2"
+      as="font"
+      type="font/woff2"
+      crossorigin
+    />
+    <link rel="stylesheet" href="/assets/css/style.css" />
+    <noscript><link rel="stylesheet" href="/assets/css/noscript.css" /></noscript>
+  </head>
+
+  <body>
+    <a class="skip-link" href="#main">Aller au contenu principal</a>
+
+    <header class="site-header">
+      <div class="container site-header__inner">
+        <a class="site-logo" href="/" aria-label="Certimens — accueil">
+          <img src="/assets/img/logo-128.png" alt="" width="128" height="128" />
+          <span class="site-logo__name">Certimens</span>
+        </a>
+
+        <nav class="site-nav" id="site-nav" aria-label="Navigation principale">
+          <ul>
+            <li class="nav-item">
+              <button
+                class="nav-menu__trigger"
+                type="button"
+                aria-expanded="false"
+                aria-controls="menu-solutions"
+              >
+                Solutions
+                <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m5 9 7 7 7-7" /></svg>
+              </button>
+              <ul class="nav-menu" id="menu-solutions">
+                <li>
+                  <a href="/#certification">
+                    <span class="nav-menu__ico">
+                      <svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 21h18M4 21V10l8-5 8 5v11M9 21v-6h6v6" /></svg>
+                    </span>
+                    <span class="nav-menu__txt">
+                      <b>Universités &amp; gouvernance</b>
+                      <span>Protéger la valeur de vos diplômes</span>
+                    </span>
+                  </a>
+                </li>
+                <li>
+                  <a href="/enseignants/">
+                    <span class="nav-menu__ico">
+                      <svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="2" y="4" width="20" height="13" rx="2" /><path d="M8 21h8M12 17v4M7 12l3-3 2.5 2.5L17 7" /></svg>
+                    </span>
+                    <span class="nav-menu__txt">
+                      <b>Enseignants &amp; correcteurs</b>
+                      <span>La preuve arrive avec la copie</span>
+                    </span>
+                  </a>
+                </li>
+                <li>
+                  <a href="/etudiants/">
+                    <span class="nav-menu__ico">
+                      <svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z" /><path d="m9 12 2 2 4-4" /></svg>
+                    </span>
+                    <span class="nav-menu__txt">
+                      <b>Étudiants</b>
+                      <span>Vos écrits restent les vôtres</span>
+                    </span>
+                  </a>
+                </li>
+                <li>
+                  <a aria-current="page" href="/dsi-dpo/">
+                    <span class="nav-menu__ico">
+                      <svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3l7 3v5c0 4.5-3 8-7 10-4-2-7-5.5-7-10V6z" /><path d="m9 12 2 2 4-4" /></svg>
+                    </span>
+                    <span class="nav-menu__txt">
+                      <b>DSI &amp; DPO</b>
+                      <span>Flux, hébergement, conservation</span>
+                    </span>
+                  </a>
+                </li>
+                <li>
+                  <a href="/programme-pilote/">
+                    <span class="nav-menu__ico">
+                      <svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 22V3M5 4h13l-2.5 4L18 12H5" /></svg>
+                    </span>
+                    <span class="nav-menu__txt">
+                      <b>Programme pilote universitaire</b>
+                      <span>Déployer Certimens sur une première épreuve</span>
+                    </span>
+                  </a>
+                </li>
+              </ul>
+            </li>
+            <li><a href="/#expertise">Notre approche</a></li>
+            <li><a href="/plugins/">Plugins</a></li>
+            <li><a href="/contact/">Contact</a></li>
+          </ul>
+
+          <div class="nav-actions">
+            <a class="nav-actions__login" href="https://monespace.certimens.fr/">Connexion</a>
+            <a class="btn btn--primary btn--sm nav-actions__cta" href="/contact/">Demander une démo</a>
+          </div>
+        </nav>
+
+        <a class="site-lang" href="/en/it-dpo/" lang="en" hreflang="en" aria-label="EN — Switch to English">EN</a>
+        <button
+          class="nav-toggle"
+          type="button"
+          aria-label="Ouvrir le menu"
+          aria-expanded="false"
+          aria-controls="site-nav"
+        >
+          <svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true">
+            <line x1="3" y1="6" x2="21" y2="6" />
+            <line x1="3" y1="12" x2="21" y2="12" />
+            <line x1="3" y1="18" x2="21" y2="18" />
+          </svg>
+        </button>
+      </div>
+    </header>
+
+    <main id="main">
+      <section class="page-hero">
+        <div class="container">
+          <span class="eyebrow">Pour les DSI et les DPO</span>
+          <h1>Où vont les données,<br />et qui en répond.</h1>
+          <p>Cette page réunit ce que votre direction des systèmes d'information et votre délégué à la protection des données demandent en premier.</p>
+        </div>
+      </section>
+      <section class="section" id="flux">
+        <div class="container">
+          <div class="section-head">
+            <h2 class="section-title">Ce qui quitte le poste de l'étudiant</h2>
+            <p>Certimens ne lit pas le clavier. Aucune touche ni aucun caractère tapé n'est enregistré&nbsp;: seulement des compteurs. Ce qui est lu, c'est le document final déposé.</p>
+          </div>
+
+          <table class="data-table" role="table">
+            <caption>Les flux de données, du poste de l'étudiant à vos systèmes</caption>
+            <thead role="rowgroup">
+              <tr role="row">
+                <th role="columnheader" scope="col">Flux</th>
+                <th role="columnheader" scope="col">Contenu</th>
+                <th role="columnheader" scope="col">Destination</th>
+              </tr>
+            </thead>
+            <tbody role="rowgroup">
+              <tr role="row">
+                <th role="rowheader" scope="row">Mesures</th>
+                <td role="cell" data-label="Contenu">Des compteurs par fenêtre de temps&nbsp;: frappes, pauses, corrections, rythme, longueurs. Jamais un caractère, ni une touche.</td>
+                <td role="cell" data-label="Destination">Plateforme Certimens, en France</td>
+              </tr>
+              <tr role="row">
+                <th role="rowheader" scope="row">Document</th>
+                <td role="cell" data-label="Contenu">Le fichier que l'étudiant dépose, ou celui que l'éditeur en ligne enregistre s'il y écrit.</td>
+                <td role="cell" data-label="Destination">Plateforme Certimens, en France</td>
+              </tr>
+              <tr role="row">
+                <th role="rowheader" scope="row">Journal d'épreuve (mode épreuve, bêta)</th>
+                <td role="cell" data-label="Contenu">Pendant une épreuve dont l'enseignant a posé les règles, l'éditeur en ligne signale la nature de chaque sortie de la copie ou du plein écran, d'un second écran détecté ou d'un collage refusé&nbsp;; l'heure est celle de la plateforme. Ni contenu, ni fenêtre ou site ouvert, ni image de l'écran. Les agents ne signalent rien.</td>
+                <td role="cell" data-label="Destination">Plateforme Certimens, en France</td>
+              </tr>
+              <tr role="row">
+                <th role="rowheader" scope="row">Fonctionnement des agents</th>
+                <td role="cell" data-label="Contenu">Démarrages, erreurs, version et famille de système, sans lien conservé avec un compte.</td>
+                <td role="cell" data-label="Destination">Plateforme Certimens, en France</td>
+              </tr>
+              <tr role="row">
+                <th role="rowheader" scope="row">Volet du complément Word</th>
+                <td role="cell" data-label="Contenu">Les fichiers du volet et la bibliothèque Office.js, chargés par Word. L'adresse IP du poste est vue, aucune mesure ni aucun document n'est transmis.</td>
+                <td role="cell" data-label="Destination">GitHub Pages et CDN de Microsoft</td>
+              </tr>
+              <tr role="row">
+                <th role="rowheader" scope="row" lang="en">Webhooks</th>
+                <td role="cell" data-label="Contenu">Identifiants, dates, titre du devoir, adresse e-mail de l'étudiant et lien vers le rapport. Jamais un score, un verdict ni une mesure.</td>
+                <td role="cell" data-label="Destination">Le système que votre établissement désigne</td>
+              </tr>
+            </tbody>
+          </table>
+
+          <p class="note-box">Le code des cinq agents est public, sous licence AGPL-3.0&nbsp;: vos équipes peuvent lire ce qu'ils mesurent et ce qu'ils envoient sur <a href="https://github.com/Certimens/plugins" rel="noopener noreferrer" target="_blank">github.com/Certimens/plugins<span class="sr-only"> (nouvelle fenêtre)</span></a>. Le code du moteur et celui de l'éditeur en ligne ne sont pas publiés.</p>
+        </div>
+      </section>
+      <section class="section section--soft" id="roles">
+        <div class="container container--narrow">
+          <div class="section-head">
+            <h2 class="section-title">Qui est responsable de quoi</h2>
+          </div>
+
+          <ul class="checklist">
+            <li><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m5 12 5 5L20 7" /></svg><span><strong>Votre établissement est responsable du traitement</strong> pour les travaux et les mesures de ses étudiants&nbsp;: il choisit les devoirs, les enseignants et la durée de conservation</span></li>
+            <li><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m5 12 5 5L20 7" /></svg><span><strong>Certimens est sous-traitant</strong> (article 28 du RGPD) pour ces mêmes données</span></li>
+            <li><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m5 12 5 5L20 7" /></svg><span><strong>Aucune décision automatisée</strong>&nbsp;: le score n'entraîne ni note ni sanction</span></li>
+            <li><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m5 12 5 5L20 7" /></svg><span><strong>Aucune IA n'analyse les textes.</strong> Une liste fixe de formulations est recherchée mot à mot dans le document déposé, hors du score</span></li>
+            <li><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m5 12 5 5L20 7" /></svg><span><strong>La mesure se désactive</strong>, par l'étudiant ou par votre administration, sans motif enregistré</span></li>
+          </ul>
+        </div>
+      </section>
+      <section class="section" id="sous-traitants">
+        <div class="container">
+          <div class="section-head">
+            <h2 class="section-title">Hébergeur et tiers</h2>
+            <p>Un seul sous-traitant ultérieur reçoit des données de vos étudiants.</p>
+          </div>
+
+          <table class="data-table" role="table">
+            <caption>Les acteurs, leur rôle et ce qu'ils voient</caption>
+            <thead role="rowgroup">
+              <tr role="row">
+                <th role="columnheader" scope="col">Acteur</th>
+                <th role="columnheader" scope="col">Rôle</th>
+                <th role="columnheader" scope="col">Ce qu'il reçoit</th>
+              </tr>
+            </thead>
+            <tbody role="rowgroup">
+              <tr role="row">
+                <th role="rowheader" scope="row">OVH SAS</th>
+                <td role="cell" data-label="Rôle">Sous-traitant ultérieur&nbsp;: hébergement à Roubaix, en France, et envoi des e-mails transactionnels</td>
+                <td role="cell" data-label="Ce qu&#x27;il reçoit">Toutes les données de l'application. La base et le stockage des documents sont exploités par nous sur ce serveur, sans service managé</td>
+              </tr>
+              <tr role="row">
+                <th role="rowheader" scope="row">GitHub, Inc.</th>
+                <td role="cell" data-label="Rôle">Hébergement de ce site et du volet du complément Word</td>
+                <td role="cell" data-label="Ce qu&#x27;il reçoit">L'adresse IP des visiteurs, aucune donnée de certification</td>
+              </tr>
+              <tr role="row">
+                <th role="rowheader" scope="row">Microsoft</th>
+                <td role="cell" data-label="Rôle">Bibliothèque Office.js, chargée par le complément Word</td>
+                <td role="cell" data-label="Ce qu&#x27;il reçoit">L'adresse IP du poste, aucune mesure ni aucun document</td>
+              </tr>
+              <tr role="row">
+                <th role="rowheader" scope="row">Google, Microsoft, Facebook, GitHub</th>
+                <td role="cell" data-label="Rôle">Fournisseurs de connexion, si l'utilisateur choisit leur bouton</td>
+                <td role="cell" data-label="Ce qu&#x27;il reçoit">La connexion elle-même, aucune donnée de certification</td>
+              </tr>
+            </tbody>
+          </table>
+
+          <p class="note-box">L'application ne charge ni police, ni script, ni outil d'analyse d'un tiers.</p>
+        </div>
+      </section>
+      <section class="section section--soft" id="conservation">
+        <div class="container">
+          <div class="section-head">
+            <h2 class="section-title">Combien de temps</h2>
+            <p>La durée du document et des mesures est la vôtre&nbsp;: vous la demandez par écrit, et votre administration peut la relire.</p>
+          </div>
+
+          <table class="data-table" role="table">
+            <caption>Durées de conservation</caption>
+            <thead role="rowgroup">
+              <tr role="row">
+                <th role="columnheader" scope="col">Donnée</th>
+                <th role="columnheader" scope="col">Durée</th>
+              </tr>
+            </thead>
+            <tbody role="rowgroup">
+              <tr role="row">
+                <th role="rowheader" scope="row">Document déposé et mesures par fenêtre</th>
+                <td role="cell" data-label="Durée">De 0 à 3 ans après le dépôt, 1 an par défaut</td>
+              </tr>
+              <tr role="row">
+                <th role="rowheader" scope="row">Score et totaux du certificat</th>
+                <td role="cell" data-label="Durée">Jusqu'à la destruction de la classe archivée ou du compte, ou la fin du contrat</td>
+              </tr>
+              <tr role="row">
+                <th role="rowheader" scope="row">Journal d'épreuve, verrouillages et temps supplémentaire accordé</th>
+                <td role="cell" data-label="Durée">Jusqu'à la suppression du devoir ou du compte de l'étudiant. Le temps supplémentaire est un nombre de minutes, sans motif</td>
+              </tr>
+              <tr role="row">
+                <th role="rowheader" scope="row">Compte</th>
+                <td role="cell" data-label="Durée">La vie du compte</td>
+              </tr>
+              <tr role="row">
+                <th role="rowheader" scope="row">Journal des consultations et des actes d'administration</th>
+                <td role="cell" data-label="Durée">3 ans</td>
+              </tr>
+              <tr role="row">
+                <th role="rowheader" scope="row">Notifications</th>
+                <td role="cell" data-label="Durée">1 an</td>
+              </tr>
+              <tr role="row">
+                <th role="rowheader" scope="row">Jeton d'un agent</th>
+                <td role="cell" data-label="Durée">180 jours, révocable à tout moment</td>
+              </tr>
+              <tr role="row">
+                <th role="rowheader" scope="row">Journaux techniques, compteurs des agents, mesure d'audience interne</th>
+                <td role="cell" data-label="Durée">30 jours</td>
+              </tr>
+              <tr role="row">
+                <th role="rowheader" scope="row">Fin de contrat</th>
+                <td role="cell" data-label="Durée">Destruction dans les 30 jours, attestée par écrit&nbsp;; export disponible d'ici là</td>
+              </tr>
+            </tbody>
+          </table>
+
+          <p>Le détail de chaque donnée est dans la <a href="/politique-de-confidentialite/">politique de confidentialité</a>.</p>
+        </div>
+      </section>
+      <section class="section" id="connexion">
+        <div class="container">
+          <div class="section-head">
+            <h2 class="section-title">Connexion et intégration</h2>
+            <p>Rien à installer sur vos serveurs.</p>
+          </div>
+
+          <div class="grid-3">
+            <article class="card">
+              <h3>Moodle, en LTI&nbsp;1.3</h3>
+              <p>Enregistrement dynamique par une seule adresse, choix du devoir depuis le cours, et alignement de la classe sur les inscrits si vous l'activez.</p>
+            </article>
+            <article class="card">
+              <h3>SSO de l'établissement</h3>
+              <p>Votre fournisseur d'identité en OpenID Connect. Google, Microsoft, Facebook, GitHub et le mot de passe restent possibles.</p>
+            </article>
+            <article class="card">
+              <h3>Fédération RENATER</h3>
+              <p>Le relais est préparé et hébergé par nous, mais l'inscription auprès de la fédération reste à faire&nbsp;: cette connexion n'est pas ouverte.</p>
+            </article>
+            <article class="card">
+              <h3>Appairage des agents</h3>
+              <p>Un code court, confirmé dans l'espace de l'étudiant. Le jeton obtenu ne permet que de mesurer et de déposer&nbsp;; aucun agent ne demande de mot de passe.</p>
+            </article>
+            <article class="card">
+              <h3><span lang="en">Webhooks</span> signés</h3>
+              <p>Sept événements, du devoir publié au rapport disponible, vers une adresse HTTPS que vous désignez. Signature HMAC-SHA256, clé renouvelable sans interruption.</p>
+            </article>
+            <article class="card">
+              <h3>Postes et parcs</h3>
+              <p>Un agent sur le poste, ou l'éditeur en ligne sans installation. La page <a href="/plugins/">Plugins</a> décrit l'installation manuelle pour un parc.</p>
+            </article>
+          </div>
+        </div>
+      </section>
+      <section class="section section--soft" id="securite">
+        <div class="container">
+          <div class="section-head">
+            <h2 class="section-title">Sécurité</h2>
+            <p>Ce qui est en place, et comment obtenir le détail.</p>
+          </div>
+
+          <ul class="checklist">
+            <li><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m5 12 5 5L20 7" /></svg><span>Échanges chiffrés en TLS 1.2 ou 1.3</span></li>
+            <li><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m5 12 5 5L20 7" /></svg><span>Mots de passe et jetons hachés, secrets de connexion et clés de <span lang="en">webhook</span> chiffrés en base</span></li>
+            <li><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m5 12 5 5L20 7" /></svg><span>Accès par rôle, et journal de qui a consulté quoi</span></li>
+            <li><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m5 12 5 5L20 7" /></svg><span>Sauvegarde quotidienne automatique du serveur, conservée 7 jours glissants</span></li>
+            <li><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m5 12 5 5L20 7" /></svg><span>Violation de données&nbsp;: votre établissement est prévenu au plus tard 24 heures après que nous en avons connaissance</span></li>
+          </ul>
+
+          <p class="note-box">Le dossier de sécurité (hébergement, sauvegardes, gestion des accès, synthèse des audits) est remis sur demande au RSSI ou au DPO d'un établissement&nbsp;: <a href="/contact/">contactez-nous</a>.</p>
+        </div>
+      </section>
+      <section class="section" id="dpo">
+        <div class="container container--narrow">
+          <div class="section-head">
+            <h2 class="section-title">Ce que votre DPO reçoit</h2>
+          </div>
+
+          <ul class="checklist">
+            <li><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m5 12 5 5L20 7" /></svg><span>L'<strong>accord de sous-traitance</strong> (article 28), avec le tableau des données et de leurs durées</span></li>
+            <li><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m5 12 5 5L20 7" /></svg><span>Un <strong>modèle d'analyse d'impact</strong> prérempli, à compléter par votre établissement</span></li>
+            <li><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m5 12 5 5L20 7" /></svg><span>Une <strong>information des étudiants</strong> et une <strong>procédure contradictoire</strong>, à adapter à votre règlement</span></li>
+          </ul>
+
+          <p class="note-box">La base légale appartient à votre établissement. Notre modèle recommande la mission d'intérêt public pour un établissement public, l'intérêt légitime documenté pour un établissement privé, et écarte le consentement.</p>
+        </div>
+      </section>
+      <section class="section section--bridge">
+        <div class="container">
+          <div class="cta-band">
+            <h2>Une question de votre DSI ou de votre DPO&nbsp;?</h2>
+            <p>Dites-nous ce que votre dossier demande&nbsp;: nous vous adressons l'accord de sous-traitance et le modèle d'analyse d'impact.</p>
+            <div class="cta-band__actions">
+              <a class="btn btn--primary" href="/contact/">Demander les documents</a>
+              <a class="btn btn--ghost" href="/methode-et-limites/">Méthode et limites</a>
+            </div>
+          </div>
+        </div>
+      </section>
+    </main>
+
+    <footer class="site-footer">
+      <div class="container">
+        <div class="site-footer__grid">
+          <div class="site-footer__brand">
+            <p class="site-footer__mark">
+              <img src="/assets/img/logo-128.png" alt="" width="128" height="128" />
+              <b>Certimens</b>
+            </p>
+            <p>
+              La première infrastructure de certification de l'effort cognitif
+              humain pour l'enseignement supérieur.
+            </p>
+          </div>
+
+          <div>
+            <h2>Solutions par profil</h2>
+            <ul>
+              <li><a href="/#certification">Universités &amp; gouvernance</a></li>
+              <li><a href="/enseignants/">Enseignants &amp; correcteurs</a></li>
+              <li><a href="/etudiants/">Espace étudiants</a></li>
+              <li><a aria-current="page" href="/dsi-dpo/">DSI &amp; DPO</a></li>
+              <li><a href="/programme-pilote/">Programme pilote universitaire</a></li>
+            </ul>
+          </div>
+
+          <div>
+            <h2>Produit &amp; approche</h2>
+            <ul>
+              <li><a href="/#etapes">Comment ça marche</a></li>
+              <li><a href="/#expertise">Notre approche &amp; le score Certimens</a></li>
+              <li><a href="/methode-et-limites/">Méthode et limites</a></li>
+              <li><a href="/exemple-de-certificat/">Certificat commenté</a></li>
+              <li><a href="/quel-outil/">Quel outil pour quel devoir</a></li>
+              <li><a href="/#securite">Sécurité, DSI &amp; architecture LTI</a></li>
+              <li><a href="/#faq">Questions fréquentes</a></li>
+              <li><a href="/plugins/">Plugins</a></li>
+              <li><a href="https://monespace.certimens.fr/">Connexion au tableau de bord</a></li>
+              <li><a href="/contact/">Contact</a></li>
+            </ul>
+          </div>
+
+          <div>
+            <h2>Légal &amp; conformité</h2>
+            <ul>
+              <li><a href="/mentions-legales/">Mentions légales</a></li>
+              <li>
+                <a href="/politique-de-confidentialite/">
+                  Politique de confidentialité &amp; RGPD
+                </a>
+              </li>
+              <li><a href="/accessibilite/">Accessibilité&nbsp;: partiellement conforme</a></li>
+              <li><a href="/plan-du-site/">Plan du site</a></li>
+            </ul>
+          </div>
+        </div>
+
+        <div class="site-footer__bottom">
+          © 2027 Certimens – Tous droits réservés. Plateforme et données hébergées en France, chez OVHcloud. · <a href="/en/it-dpo/" lang="en" hreflang="en">English version</a>
+        </div>
+      </div>
+    </footer>
+
+    <!-- Données structurées (schema.org) : identité de l'éditeur et fil
+         d'Ariane, pour que la page soit rattachée à la marque dans les
+         résultats de recherche. -->
+    <script type="application/ld+json">
+      {
+        "@context": "https://schema.org",
+        "@graph": [
+          {
+            "@type": "Organization",
+            "@id": "https://certimens.fr/#organization",
+            "name": "Certimens",
+            "url": "https://certimens.fr/",
+            "logo": {
+              "@type": "ImageObject",
+              "@id": "https://certimens.fr/#logo",
+              "url": "https://certimens.fr/assets/img/logo.png",
+              "contentUrl": "https://certimens.fr/assets/img/logo.png",
+              "width": 300,
+              "height": 300,
+              "caption": "Certimens"
+            },
+            "image": {
+              "@id": "https://certimens.fr/#logo"
+            },
+            "description": "La première infrastructure de certification de l'effort cognitif humain pour l'enseignement supérieur.",
+            "email": "contact@certimens.fr",
+            "sameAs": [
+              "https://github.com/Certimens"
+            ],
+            "contactPoint": {
+              "@type": "ContactPoint",
+              "@id": "https://certimens.fr/#contact",
+              "contactType": "customer support",
+              "email": "contact@certimens.fr",
+              "availableLanguage": [
+                "fr",
+                "en"
+              ]
+            }
+          },
+          {
+            "@type": "WebSite",
+            "@id": "https://certimens.fr/#website",
+            "url": "https://certimens.fr/",
+            "name": "Certimens",
+            "description": "La première infrastructure de certification de l'effort cognitif humain pour l'enseignement supérieur.",
+            "publisher": {
+              "@id": "https://certimens.fr/#organization"
+            },
+            "inLanguage": [
+              "fr-FR",
+              "en-GB"
+            ]
+          },
+          {
+            "@type": "WebPage",
+            "@id": "https://certimens.fr/dsi-dpo/#webpage",
+            "url": "https://certimens.fr/dsi-dpo/",
+            "name": "DSI & DPO : flux de données, hébergement, durées — Certimens",
+            "description": "Ce qui quitte le poste de l'étudiant, l'hébergeur et les tiers, les durées de conservation, la connexion, les webhooks et la sécurité.",
+            "isPartOf": {
+              "@id": "https://certimens.fr/#website"
+            },
+            "about": {
+              "@id": "https://certimens.fr/#organization"
+            },
+            "primaryImageOfPage": {
+              "@id": "https://certimens.fr/#logo"
+            },
+            "inLanguage": "fr-FR",
+            "breadcrumb": {
+              "@id": "https://certimens.fr/dsi-dpo/#breadcrumb"
+            }
+          },
+          {
+            "@type": "BreadcrumbList",
+            "@id": "https://certimens.fr/dsi-dpo/#breadcrumb",
+            "itemListElement": [
+              {
+                "@type": "ListItem",
+                "position": 1,
+                "name": "Accueil",
+                "item": "https://certimens.fr/"
+              },
+              {
+                "@type": "ListItem",
+                "position": 2,
+                "name": "DSI & DPO",
+                "item": "https://certimens.fr/dsi-dpo/"
+              }
+            ]
+          }
+        ]
+      }
+    </script>
+
+    <script src="/assets/js/site.js" defer></script>
+  </body>
+</html>

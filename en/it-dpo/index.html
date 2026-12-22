@@ -1,0 +1,582 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta
+      http-equiv="Content-Security-Policy"
+      content="default-src 'self'; script-src 'self'; style-src 'self' 'sha256-fQT4kmMc0DsB3qda5YdwGhi+ce8TsBG8ZhtdNP/z5yw='; style-src-attr 'unsafe-inline'; img-src 'self' data:; font-src 'self'; connect-src 'self' https://monespace.certimens.fr; worker-src 'self' blob:; child-src 'self' blob:; form-action 'self' mailto:; base-uri 'self'; object-src 'none'"
+    />
+    <meta name="theme-color" content="#1E293B" />
+    <title>IT &amp; DPO: data flows, hosting, retention — Certimens</title>
+    <meta name="description" content="What leaves the student's machine, the host and third parties, retention periods, sign-in, webhooks and security." />
+    <link rel="canonical" href="https://certimens.fr/en/it-dpo/" />
+    <!-- Language versions. x-default points to the French pages: French is the
+         site's default language; certimens.com is meant to redirect here, to /en/ (see the README). -->
+    <link rel="alternate" hreflang="fr" href="https://certimens.fr/dsi-dpo/" />
+    <link rel="alternate" hreflang="en" href="https://certimens.fr/en/it-dpo/" />
+    <link rel="alternate" hreflang="x-default" href="https://certimens.fr/dsi-dpo/" />
+
+    <meta property="og:type" content="website" />
+    <meta property="og:site_name" content="Certimens" />
+    <meta property="og:locale" content="en_GB" />
+    <meta property="og:locale:alternate" content="fr_FR" />
+    <meta property="og:url" content="https://certimens.fr/en/it-dpo/" />
+    <meta property="og:title" content="IT &amp; DPO: data flows, hosting, retention — Certimens" />
+    <meta property="og:description" content="What leaves the student's machine, the host and third parties, retention periods, sign-in, webhooks and security." />
+    <meta property="og:image" content="https://certimens.fr/assets/img/og-en.jpg" />
+    <meta property="og:image:width" content="1200" />
+    <meta property="og:image:height" content="630" />
+    <meta property="og:image:alt" content="Certimens — Certify the mind, not just the text" />
+    <!-- Visuel de partage 1200×630, dans la langue de la page : « summary_large_image »
+         l'affiche en grand sur LinkedIn, X et les messageries. -->
+    <meta name="twitter:card" content="summary_large_image" />
+
+    <link rel="icon" href="/assets/img/favicon-32.png" sizes="32x32" />
+    <link rel="apple-touch-icon" href="/assets/img/apple-touch-icon.png" />
+
+    <link
+      rel="preload"
+      href="/assets/fonts/plus-jakarta-sans-latin-500-normal.woff2"
+      as="font"
+      type="font/woff2"
+      crossorigin
+    />
+    <link
+      rel="preload"
+      href="/assets/fonts/plus-jakarta-sans-latin-800-normal.woff2"
+      as="font"
+      type="font/woff2"
+      crossorigin
+    />
+    <link rel="stylesheet" href="/assets/css/style.css" />
+    <noscript><link rel="stylesheet" href="/assets/css/noscript.css" /></noscript>
+  </head>
+
+  <body>
+    <a class="skip-link" href="#main">Skip to main content</a>
+
+    <header class="site-header">
+      <div class="container site-header__inner">
+        <a class="site-logo" href="/en/" aria-label="Certimens — home">
+          <img src="/assets/img/logo-128.png" alt="" width="128" height="128" />
+          <span class="site-logo__name">Certimens</span>
+        </a>
+
+
+        <nav class="site-nav" id="site-nav" aria-label="Main navigation">
+          <ul>
+            <li class="nav-item">
+              <button
+                class="nav-menu__trigger"
+                type="button"
+                aria-expanded="false"
+                aria-controls="menu-solutions"
+              >
+                Solutions
+                <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m5 9 7 7 7-7" /></svg>
+              </button>
+              <ul class="nav-menu" id="menu-solutions">
+                <li>
+                  <a href="/en/#certification">
+                    <span class="nav-menu__ico">
+                      <svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 21h18M4 21V10l8-5 8 5v11M9 21v-6h6v6" /></svg>
+                    </span>
+                    <span class="nav-menu__txt">
+                      <b>Universities &amp; governance</b>
+                      <span>Protect the value of your degrees</span>
+                    </span>
+                  </a>
+                </li>
+                <li>
+                  <a href="/en/teachers/">
+                    <span class="nav-menu__ico">
+                      <svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="2" y="4" width="20" height="13" rx="2" /><path d="M8 21h8M12 17v4M7 12l3-3 2.5 2.5L17 7" /></svg>
+                    </span>
+                    <span class="nav-menu__txt">
+                      <b>Teachers &amp; markers</b>
+                      <span>The proof arrives with the paper</span>
+                    </span>
+                  </a>
+                </li>
+                <li>
+                  <a href="/en/students/">
+                    <span class="nav-menu__ico">
+                      <svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z" /><path d="m9 12 2 2 4-4" /></svg>
+                    </span>
+                    <span class="nav-menu__txt">
+                      <b>Students</b>
+                      <span>Your writing stays yours</span>
+                    </span>
+                  </a>
+                </li>
+                <li>
+                  <a aria-current="page" href="/en/it-dpo/">
+                    <span class="nav-menu__ico">
+                      <svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3l7 3v5c0 4.5-3 8-7 10-4-2-7-5.5-7-10V6z" /><path d="m9 12 2 2 4-4" /></svg>
+                    </span>
+                    <span class="nav-menu__txt">
+                      <b>IT &amp; DPO</b>
+                      <span>Data flows, hosting, retention</span>
+                    </span>
+                  </a>
+                </li>
+                <li>
+                  <a href="/en/pilot-programme/">
+                    <span class="nav-menu__ico">
+                      <svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 22V3M5 4h13l-2.5 4L18 12H5" /></svg>
+                    </span>
+                    <span class="nav-menu__txt">
+                      <b>University pilot programme</b>
+                      <span>Roll out Certimens on a first assessment</span>
+                    </span>
+                  </a>
+                </li>
+              </ul>
+            </li>
+            <li><a href="/en/#expertise">Our approach</a></li>
+            <li><a href="/plugins/en/">Plugins</a></li>
+            <li><a href="/en/contact/">Contact</a></li>
+          </ul>
+
+            <div class="nav-actions">
+              <a class="nav-actions__login" href="https://monespace.certimens.fr/">Sign in</a>
+              <a class="btn btn--primary btn--sm nav-actions__cta" href="/en/contact/">Request a demo</a>
+            </div>
+        </nav>
+
+        <a class="site-lang" href="/dsi-dpo/" lang="fr" hreflang="fr" aria-label="FR — Basculer en français">FR</a>
+        <button
+          class="nav-toggle"
+          type="button"
+          aria-label="Open the menu"
+          aria-expanded="false"
+          aria-controls="site-nav"
+        >
+          <svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true">
+            <line x1="3" y1="6" x2="21" y2="6" />
+            <line x1="3" y1="12" x2="21" y2="12" />
+            <line x1="3" y1="18" x2="21" y2="18" />
+          </svg>
+        </button>
+
+      </div>
+    </header>
+
+    <main id="main">
+      <section class="page-hero">
+        <div class="container">
+          <span class="eyebrow">For IT departments and DPOs</span>
+          <h1>Where the data goes,<br />and who answers for it.</h1>
+          <p>This page gathers what your IT department and your data protection officer ask first.</p>
+        </div>
+      </section>
+      <section class="section" id="flows">
+        <div class="container">
+          <div class="section-head">
+            <h2 class="section-title">What leaves the student's machine</h2>
+            <p>Certimens does not read the keyboard. No key and no typed character is recorded, only counters. What is read is the final document that is handed in.</p>
+          </div>
+
+          <table class="data-table" role="table">
+            <caption>Data flows, from the student's machine to your systems</caption>
+            <thead role="rowgroup">
+              <tr role="row">
+                <th role="columnheader" scope="col">Flow</th>
+                <th role="columnheader" scope="col">Content</th>
+                <th role="columnheader" scope="col">Destination</th>
+              </tr>
+            </thead>
+            <tbody role="rowgroup">
+              <tr role="row">
+                <th role="rowheader" scope="row">Measurements</th>
+                <td role="cell" data-label="Content">Counters per time window: keystrokes, pauses, corrections, rhythm, lengths. Never a character or a key.</td>
+                <td role="cell" data-label="Destination">Certimens platform, in France</td>
+              </tr>
+              <tr role="row">
+                <th role="rowheader" scope="row">Document</th>
+                <td role="cell" data-label="Content">The file the student hands in, or the one the online editor saves if they write there.</td>
+                <td role="cell" data-label="Destination">Certimens platform, in France</td>
+              </tr>
+              <tr role="row">
+                <th role="rowheader" scope="row">Exam journal (exam mode, beta)</th>
+                <td role="cell" data-label="Content">During an exam whose rules the teacher has set, the online editor reports the kind of each exit from the copy or from full screen, of a second screen detected or of a paste that was refused; the time is the platform's. No content, no window or site opened, no image of the screen. The agents report nothing.</td>
+                <td role="cell" data-label="Destination">Certimens platform, in France</td>
+              </tr>
+              <tr role="row">
+                <th role="rowheader" scope="row">Agent operation</th>
+                <td role="cell" data-label="Content">Starts, errors, version and system family, with no link kept to an account.</td>
+                <td role="cell" data-label="Destination">Certimens platform, in France</td>
+              </tr>
+              <tr role="row">
+                <th role="rowheader" scope="row">Word add-in panel</th>
+                <td role="cell" data-label="Content">The panel's files and the Office.js library, loaded by Word. The machine's IP address is seen; no measurement and no document is sent.</td>
+                <td role="cell" data-label="Destination">GitHub Pages and Microsoft's CDN</td>
+              </tr>
+              <tr role="row">
+                <th role="rowheader" scope="row">Webhooks</th>
+                <td role="cell" data-label="Content">Identifiers, dates, assignment title, the student's email address and a link to the report. Never a score, a verdict or a measurement.</td>
+                <td role="cell" data-label="Destination">The system your institution designates</td>
+              </tr>
+            </tbody>
+          </table>
+
+          <p class="note-box">The code of the five agents is public, under the AGPL-3.0 licence: your teams can read what they measure and what they send at <a href="https://github.com/Certimens/plugins" rel="noopener noreferrer" target="_blank">github.com/Certimens/plugins<span class="sr-only"> (opens in a new window)</span></a>. The code of the engine and of the online editor is not published.</p>
+        </div>
+      </section>
+      <section class="section section--soft" id="roles">
+        <div class="container container--narrow">
+          <div class="section-head">
+            <h2 class="section-title">Who is responsible for what</h2>
+          </div>
+
+          <ul class="checklist">
+            <li><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m5 12 5 5L20 7" /></svg><span><strong>Your institution is the data controller</strong> for its students' work and measurements: it chooses the assignments, the teachers and the retention period</span></li>
+            <li><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m5 12 5 5L20 7" /></svg><span><strong>Certimens is the processor</strong> (article 28 of the GDPR) for that same data</span></li>
+            <li><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m5 12 5 5L20 7" /></svg><span><strong>No automated decision</strong>: the score triggers neither a mark nor a sanction</span></li>
+            <li><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m5 12 5 5L20 7" /></svg><span><strong>No AI analyses the texts.</strong> A fixed list of phrases is searched for word by word in the document handed in, outside the score</span></li>
+            <li><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m5 12 5 5L20 7" /></svg><span><strong>Measurement can be switched off</strong>, by the student or by your administration, with no reason recorded</span></li>
+          </ul>
+        </div>
+      </section>
+      <section class="section" id="processors">
+        <div class="container">
+          <div class="section-head">
+            <h2 class="section-title">Host and third parties</h2>
+            <p>A single sub-processor receives your students' data.</p>
+          </div>
+
+          <table class="data-table" role="table">
+            <caption>The parties, their role and what they see</caption>
+            <thead role="rowgroup">
+              <tr role="row">
+                <th role="columnheader" scope="col">Party</th>
+                <th role="columnheader" scope="col">Role</th>
+                <th role="columnheader" scope="col">What it receives</th>
+              </tr>
+            </thead>
+            <tbody role="rowgroup">
+              <tr role="row">
+                <th role="rowheader" scope="row">OVH SAS</th>
+                <td role="cell" data-label="Role">Sub-processor: hosting in Roubaix, France, and delivery of transactional emails</td>
+                <td role="cell" data-label="What it receives">All of the application's data. We run the database and the document storage ourselves on that server, with no managed service</td>
+              </tr>
+              <tr role="row">
+                <th role="rowheader" scope="row">GitHub, Inc.</th>
+                <td role="cell" data-label="Role">Hosting of this website and of the Word add-in's panel</td>
+                <td role="cell" data-label="What it receives">Visitors' IP addresses, no certification data</td>
+              </tr>
+              <tr role="row">
+                <th role="rowheader" scope="row">Microsoft</th>
+                <td role="cell" data-label="Role">Office.js library, loaded by the Word add-in</td>
+                <td role="cell" data-label="What it receives">The machine's IP address, no measurement and no document</td>
+              </tr>
+              <tr role="row">
+                <th role="rowheader" scope="row">Google, Microsoft, Facebook, GitHub</th>
+                <td role="cell" data-label="Role">Sign-in providers, if the user chooses their button</td>
+                <td role="cell" data-label="What it receives">The sign-in itself, no certification data</td>
+              </tr>
+            </tbody>
+          </table>
+
+          <p class="note-box">The application loads no third-party font, script or analytics tool.</p>
+        </div>
+      </section>
+      <section class="section section--soft" id="retention">
+        <div class="container">
+          <div class="section-head">
+            <h2 class="section-title">For how long</h2>
+            <p>The retention of documents and measurements is yours: you request it in writing, and your administration can read it back.</p>
+          </div>
+
+          <table class="data-table" role="table">
+            <caption>Retention periods</caption>
+            <thead role="rowgroup">
+              <tr role="row">
+                <th role="columnheader" scope="col">Data</th>
+                <th role="columnheader" scope="col">Period</th>
+              </tr>
+            </thead>
+            <tbody role="rowgroup">
+              <tr role="row">
+                <th role="rowheader" scope="row">Document handed in and per-window measurements</th>
+                <td role="cell" data-label="Period">0 to 3 years after hand-in, 1 year by default</td>
+              </tr>
+              <tr role="row">
+                <th role="rowheader" scope="row">Score and certificate totals</th>
+                <td role="cell" data-label="Period">Until the archived class or the account is destroyed, or the contract ends</td>
+              </tr>
+              <tr role="row">
+                <th role="rowheader" scope="row">Exam journal, locks and extra time granted</th>
+                <td role="cell" data-label="Period">Until the assignment or the student's account is deleted. Extra time is a number of minutes, with no reason</td>
+              </tr>
+              <tr role="row">
+                <th role="rowheader" scope="row">Account</th>
+                <td role="cell" data-label="Period">The life of the account</td>
+              </tr>
+              <tr role="row">
+                <th role="rowheader" scope="row">Log of consultations and administrative acts</th>
+                <td role="cell" data-label="Period">3 years</td>
+              </tr>
+              <tr role="row">
+                <th role="rowheader" scope="row">Notifications</th>
+                <td role="cell" data-label="Period">1 year</td>
+              </tr>
+              <tr role="row">
+                <th role="rowheader" scope="row">Agent token</th>
+                <td role="cell" data-label="Period">180 days, revocable at any time</td>
+              </tr>
+              <tr role="row">
+                <th role="rowheader" scope="row">Technical logs, agent counters, internal usage measurement</th>
+                <td role="cell" data-label="Period">30 days</td>
+              </tr>
+              <tr role="row">
+                <th role="rowheader" scope="row">End of contract</th>
+                <td role="cell" data-label="Period">Destruction within 30 days, certified in writing; export available until then</td>
+              </tr>
+            </tbody>
+          </table>
+
+          <p>The detail of each item is in the <a href="/en/privacy-policy/">privacy policy</a>.</p>
+        </div>
+      </section>
+      <section class="section" id="sign-in">
+        <div class="container">
+          <div class="section-head">
+            <h2 class="section-title">Sign-in and integration</h2>
+            <p>Nothing to install on your servers.</p>
+          </div>
+
+          <div class="grid-3">
+            <article class="card">
+              <h3>Moodle, over LTI&nbsp;1.3</h3>
+              <p>Dynamic registration through a single address, assignment picked from the course, and class aligned with the course's participants if you turn it on.</p>
+            </article>
+            <article class="card">
+              <h3>Institution SSO</h3>
+              <p>Your identity provider over OpenID Connect. Google, Microsoft, Facebook, GitHub and a password remain possible.</p>
+            </article>
+            <article class="card">
+              <h3>RENATER federation</h3>
+              <p>The relay is prepared and hosted by us, but registration with the federation is still to be done: this sign-in is not open.</p>
+            </article>
+            <article class="card">
+              <h3>Agent pairing</h3>
+              <p>A short code, confirmed in the student's space. The resulting token only allows measuring and handing in; no agent asks for a password.</p>
+            </article>
+            <article class="card">
+              <h3>Signed webhooks</h3>
+              <p>Seven events, from assignment published to report available, sent to an HTTPS address you designate. HMAC-SHA256 signature, key renewable without interruption.</p>
+            </article>
+            <article class="card">
+              <h3>Machines and fleets</h3>
+              <p>An agent on the machine, or the online editor with no installation. The <a href="/plugins/en/">Plugins</a> page describes manual installation for a fleet.</p>
+            </article>
+          </div>
+        </div>
+      </section>
+      <section class="section section--soft" id="security">
+        <div class="container">
+          <div class="section-head">
+            <h2 class="section-title">Security</h2>
+            <p>What is in place, and how to get the detail.</p>
+          </div>
+
+          <ul class="checklist">
+            <li><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m5 12 5 5L20 7" /></svg><span>Exchanges encrypted with TLS 1.2 or 1.3</span></li>
+            <li><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m5 12 5 5L20 7" /></svg><span>Passwords and tokens hashed, sign-in secrets and webhook keys encrypted in the database</span></li>
+            <li><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m5 12 5 5L20 7" /></svg><span>Role-based access, and a log of who consulted what</span></li>
+            <li><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m5 12 5 5L20 7" /></svg><span>Automatic daily backup of the server, kept for 7 rolling days</span></li>
+            <li><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m5 12 5 5L20 7" /></svg><span>Data breach: your institution is told at the latest 24 hours after we become aware of it</span></li>
+          </ul>
+
+          <p class="note-box">The security file (hosting, backups, access management, audit summary) is provided on request to an institution's CISO or DPO: <a href="/en/contact/">contact us</a>.</p>
+        </div>
+      </section>
+      <section class="section" id="dpo">
+        <div class="container container--narrow">
+          <div class="section-head">
+            <h2 class="section-title">What your DPO receives</h2>
+          </div>
+
+          <ul class="checklist">
+            <li><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m5 12 5 5L20 7" /></svg><span>The <strong>data processing agreement</strong> (article 28), with the table of data and retention periods</span></li>
+            <li><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m5 12 5 5L20 7" /></svg><span>A pre-filled <strong>impact assessment template</strong>, for your institution to complete</span></li>
+            <li><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m5 12 5 5L20 7" /></svg><span>A <strong>notice for students</strong> and an <strong>fair-hearing procedure</strong>, to adapt to your regulations</span></li>
+          </ul>
+
+          <p class="note-box">The legal basis is for your institution to determine. Our template recommends the public-interest task for a public institution, documented legitimate interest for a private one, and rules out consent.</p>
+        </div>
+      </section>
+      <section class="section section--bridge">
+        <div class="container">
+          <div class="cta-band">
+            <h2>A question from your IT department or your DPO?</h2>
+            <p>Tell us what your file requires: we send you the data processing agreement and the impact assessment template.</p>
+            <div class="cta-band__actions">
+              <a class="btn btn--primary" href="/en/contact/">Request the documents</a>
+              <a class="btn btn--ghost" href="/en/method-and-limits/">Method and limits</a>
+            </div>
+          </div>
+        </div>
+      </section>
+    </main>
+
+    <footer class="site-footer">
+      <div class="container">
+        <div class="site-footer__grid">
+          <div class="site-footer__brand">
+            <p class="site-footer__mark">
+              <img src="/assets/img/logo-128.png" alt="" width="128" height="128" />
+              <b>Certimens</b>
+            </p>
+            <p>
+              The first certification infrastructure for human cognitive effort
+              in higher education.
+            </p>
+          </div>
+
+          <div>
+            <h2>Solutions by profile</h2>
+            <ul>
+              <li><a href="/en/#certification">Universities &amp; governance</a></li>
+              <li><a href="/en/teachers/">Teachers &amp; markers</a></li>
+              <li><a href="/en/students/">Student space</a></li>
+              <li><a aria-current="page" href="/en/it-dpo/">IT &amp; DPO</a></li>
+              <li><a href="/en/pilot-programme/">University pilot programme</a></li>
+            </ul>
+          </div>
+
+          <div>
+            <h2>Product &amp; approach</h2>
+            <ul>
+              <li><a href="/en/#steps">How it works</a></li>
+              <li><a href="/en/#expertise">Our approach &amp; the Certimens score</a></li>
+              <li><a href="/en/method-and-limits/">Method and limits</a></li>
+              <li><a href="/en/sample-certificate/">Annotated certificate</a></li>
+              <li><a href="/en/which-tool/">Which tool for which assignment</a></li>
+              <li><a href="/en/#security">Security, IT &amp; LTI architecture</a></li>
+              <li><a href="/en/#faq">FAQ</a></li>
+              <li><a href="/plugins/en/">Plugins</a></li>
+              <li><a href="https://monespace.certimens.fr/">Sign in to the dashboard</a></li>
+              <li><a href="/en/contact/">Contact</a></li>
+            </ul>
+          </div>
+
+          <div>
+            <h2>Legal &amp; compliance</h2>
+            <ul>
+              <li><a href="/en/legal-notice/">Legal notice</a></li>
+              <li><a href="/en/privacy-policy/">Privacy policy &amp; GDPR</a></li>
+              <li><a href="/en/accessibility/">Accessibility: partially compliant</a></li>
+              <li><a href="/en/site-map/">Site map</a></li>
+            </ul>
+          </div>
+        </div>
+
+        <div class="site-footer__bottom">
+          © 2027 Certimens – All rights reserved. Platform and data hosted in France, at OVHcloud.
+          · <a href="/dsi-dpo/" lang="fr" hreflang="fr">Version française</a>
+        </div>
+      </div>
+    </footer>
+
+    <!-- Données structurées (schema.org) : identité de l'éditeur et fil
+         d'Ariane, pour que la page soit rattachée à la marque dans les
+         résultats de recherche. -->
+    <script type="application/ld+json">
+      {
+        "@context": "https://schema.org",
+        "@graph": [
+          {
+            "@type": "Organization",
+            "@id": "https://certimens.fr/#organization",
+            "name": "Certimens",
+            "url": "https://certimens.fr/",
+            "logo": {
+              "@type": "ImageObject",
+              "@id": "https://certimens.fr/#logo",
+              "url": "https://certimens.fr/assets/img/logo.png",
+              "contentUrl": "https://certimens.fr/assets/img/logo.png",
+              "width": 300,
+              "height": 300,
+              "caption": "Certimens"
+            },
+            "image": {
+              "@id": "https://certimens.fr/#logo"
+            },
+            "description": "The first certification infrastructure for human cognitive effort in higher education.",
+            "email": "contact@certimens.fr",
+            "sameAs": [
+              "https://github.com/Certimens"
+            ],
+            "contactPoint": {
+              "@type": "ContactPoint",
+              "@id": "https://certimens.fr/#contact",
+              "contactType": "customer support",
+              "email": "contact@certimens.fr",
+              "availableLanguage": [
+                "fr",
+                "en"
+              ]
+            }
+          },
+          {
+            "@type": "WebSite",
+            "@id": "https://certimens.fr/#website",
+            "url": "https://certimens.fr/",
+            "name": "Certimens",
+            "description": "The first certification infrastructure for human cognitive effort in higher education.",
+            "publisher": {
+              "@id": "https://certimens.fr/#organization"
+            },
+            "inLanguage": [
+              "fr-FR",
+              "en-GB"
+            ]
+          },
+          {
+            "@type": "WebPage",
+            "@id": "https://certimens.fr/en/it-dpo/#webpage",
+            "url": "https://certimens.fr/en/it-dpo/",
+            "name": "IT & DPO: data flows, hosting, retention — Certimens",
+            "description": "What leaves the student's machine, the host and third parties, retention periods, sign-in, webhooks and security.",
+            "isPartOf": {
+              "@id": "https://certimens.fr/#website"
+            },
+            "about": {
+              "@id": "https://certimens.fr/#organization"
+            },
+            "primaryImageOfPage": {
+              "@id": "https://certimens.fr/#logo"
+            },
+            "inLanguage": "en-GB",
+            "breadcrumb": {
+              "@id": "https://certimens.fr/en/it-dpo/#breadcrumb"
+            }
+          },
+          {
+            "@type": "BreadcrumbList",
+            "@id": "https://certimens.fr/en/it-dpo/#breadcrumb",
+            "itemListElement": [
+              {
+                "@type": "ListItem",
+                "position": 1,
+                "name": "Home",
+                "item": "https://certimens.fr/en/"
+              },
+              {
+                "@type": "ListItem",
+                "position": 2,
+                "name": "IT & DPO",
+                "item": "https://certimens.fr/en/it-dpo/"
+              }
+            ]
+          }
+        ]
+      }
+    </script>
+
+    <script src="/assets/js/site.js" defer></script>
+  </body>
+</html>

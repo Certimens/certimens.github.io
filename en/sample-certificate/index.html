@@ -1,0 +1,488 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta
+      http-equiv="Content-Security-Policy"
+      content="default-src 'self'; script-src 'self'; style-src 'self' 'sha256-fQT4kmMc0DsB3qda5YdwGhi+ce8TsBG8ZhtdNP/z5yw='; style-src-attr 'unsafe-inline'; img-src 'self' data:; font-src 'self'; connect-src 'self' https://monespace.certimens.fr; worker-src 'self' blob:; child-src 'self' blob:; form-action 'self' mailto:; base-uri 'self'; object-src 'none'"
+    />
+    <meta name="theme-color" content="#1E293B" />
+    <title>Annotated certificate: three examples — Certimens</title>
+    <meta name="description" content="Three illustrative certificates read line by line: 91, 59 and 17 out of 100. What they say, what they do not, and what the teacher does." />
+    <link rel="canonical" href="https://certimens.fr/en/sample-certificate/" />
+    <!-- Language versions. x-default points to the French pages: French is the
+         site's default language; certimens.com is meant to redirect here, to /en/ (see the README). -->
+    <link rel="alternate" hreflang="fr" href="https://certimens.fr/exemple-de-certificat/" />
+    <link rel="alternate" hreflang="en" href="https://certimens.fr/en/sample-certificate/" />
+    <link rel="alternate" hreflang="x-default" href="https://certimens.fr/exemple-de-certificat/" />
+
+    <meta property="og:type" content="website" />
+    <meta property="og:site_name" content="Certimens" />
+    <meta property="og:locale" content="en_GB" />
+    <meta property="og:locale:alternate" content="fr_FR" />
+    <meta property="og:url" content="https://certimens.fr/en/sample-certificate/" />
+    <meta property="og:title" content="Annotated certificate: three examples — Certimens" />
+    <meta property="og:description" content="Three illustrative certificates read line by line: 91, 59 and 17 out of 100. What they say, what they do not, and what the teacher does." />
+    <meta property="og:image" content="https://certimens.fr/assets/img/og-en.jpg" />
+    <meta property="og:image:width" content="1200" />
+    <meta property="og:image:height" content="630" />
+    <meta property="og:image:alt" content="Certimens — Certify the mind, not just the text" />
+    <!-- Visuel de partage 1200×630, dans la langue de la page : « summary_large_image »
+         l'affiche en grand sur LinkedIn, X et les messageries. -->
+    <meta name="twitter:card" content="summary_large_image" />
+
+    <link rel="icon" href="/assets/img/favicon-32.png" sizes="32x32" />
+    <link rel="apple-touch-icon" href="/assets/img/apple-touch-icon.png" />
+
+    <link
+      rel="preload"
+      href="/assets/fonts/plus-jakarta-sans-latin-500-normal.woff2"
+      as="font"
+      type="font/woff2"
+      crossorigin
+    />
+    <link
+      rel="preload"
+      href="/assets/fonts/plus-jakarta-sans-latin-800-normal.woff2"
+      as="font"
+      type="font/woff2"
+      crossorigin
+    />
+    <link rel="stylesheet" href="/assets/css/style.css" />
+    <noscript><link rel="stylesheet" href="/assets/css/noscript.css" /></noscript>
+  </head>
+
+  <body>
+    <a class="skip-link" href="#main">Skip to main content</a>
+
+    <header class="site-header">
+      <div class="container site-header__inner">
+        <a class="site-logo" href="/en/" aria-label="Certimens — home">
+          <img src="/assets/img/logo-128.png" alt="" width="128" height="128" />
+          <span class="site-logo__name">Certimens</span>
+        </a>
+
+
+        <nav class="site-nav" id="site-nav" aria-label="Main navigation">
+          <ul>
+            <li class="nav-item">
+              <button
+                class="nav-menu__trigger"
+                type="button"
+                aria-expanded="false"
+                aria-controls="menu-solutions"
+              >
+                Solutions
+                <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m5 9 7 7 7-7" /></svg>
+              </button>
+              <ul class="nav-menu" id="menu-solutions">
+                <li>
+                  <a href="/en/#certification">
+                    <span class="nav-menu__ico">
+                      <svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 21h18M4 21V10l8-5 8 5v11M9 21v-6h6v6" /></svg>
+                    </span>
+                    <span class="nav-menu__txt">
+                      <b>Universities &amp; governance</b>
+                      <span>Protect the value of your degrees</span>
+                    </span>
+                  </a>
+                </li>
+                <li>
+                  <a href="/en/teachers/">
+                    <span class="nav-menu__ico">
+                      <svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="2" y="4" width="20" height="13" rx="2" /><path d="M8 21h8M12 17v4M7 12l3-3 2.5 2.5L17 7" /></svg>
+                    </span>
+                    <span class="nav-menu__txt">
+                      <b>Teachers &amp; markers</b>
+                      <span>The proof arrives with the paper</span>
+                    </span>
+                  </a>
+                </li>
+                <li>
+                  <a href="/en/students/">
+                    <span class="nav-menu__ico">
+                      <svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z" /><path d="m9 12 2 2 4-4" /></svg>
+                    </span>
+                    <span class="nav-menu__txt">
+                      <b>Students</b>
+                      <span>Your writing stays yours</span>
+                    </span>
+                  </a>
+                </li>
+                <li>
+                  <a href="/en/it-dpo/">
+                    <span class="nav-menu__ico">
+                      <svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3l7 3v5c0 4.5-3 8-7 10-4-2-7-5.5-7-10V6z" /><path d="m9 12 2 2 4-4" /></svg>
+                    </span>
+                    <span class="nav-menu__txt">
+                      <b>IT &amp; DPO</b>
+                      <span>Data flows, hosting, retention</span>
+                    </span>
+                  </a>
+                </li>
+                <li>
+                  <a href="/en/pilot-programme/">
+                    <span class="nav-menu__ico">
+                      <svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 22V3M5 4h13l-2.5 4L18 12H5" /></svg>
+                    </span>
+                    <span class="nav-menu__txt">
+                      <b>University pilot programme</b>
+                      <span>Roll out Certimens on a first assessment</span>
+                    </span>
+                  </a>
+                </li>
+              </ul>
+            </li>
+            <li><a href="/en/#expertise">Our approach</a></li>
+            <li><a href="/plugins/en/">Plugins</a></li>
+            <li><a href="/en/contact/">Contact</a></li>
+          </ul>
+
+            <div class="nav-actions">
+              <a class="nav-actions__login" href="https://monespace.certimens.fr/">Sign in</a>
+              <a class="btn btn--primary btn--sm nav-actions__cta" href="/en/contact/">Request a demo</a>
+            </div>
+        </nav>
+
+        <a class="site-lang" href="/exemple-de-certificat/" lang="fr" hreflang="fr" aria-label="FR — Basculer en français">FR</a>
+        <button
+          class="nav-toggle"
+          type="button"
+          aria-label="Open the menu"
+          aria-expanded="false"
+          aria-controls="site-nav"
+        >
+          <svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true">
+            <line x1="3" y1="6" x2="21" y2="6" />
+            <line x1="3" y1="12" x2="21" y2="12" />
+            <line x1="3" y1="18" x2="21" y2="18" />
+          </svg>
+        </button>
+
+      </div>
+    </header>
+
+    <main id="main">
+      <section class="page-hero">
+        <div class="container">
+          <span class="eyebrow">Annotated certificates</span>
+          <h1>Three certificates,<br />read with you.</h1>
+          <p>A composition, a page copied out by hand, a paste. These three examples are illustrative: they concern no student. The figures of the first two come from documents measured by Certimens; the third is assembled for the example.</p>
+        </div>
+      </section>
+      <section class="section" id="91">
+        <div class="container">
+          <div class="section-head">
+            <h2 class="section-title">91 out of 100: a composed text</h2>
+            <p>The text was written here, with stops and rewrites.</p>
+          </div>
+
+          <div class="specimen">
+            <div class="report">
+              <div class="report__head">
+                <img src="/assets/img/logo-128.png" alt="" width="128" height="128" />
+                <div>
+                  <b>Illustrative example</b>
+                  <span>Specimen: composed text</span>
+                </div>
+              </div>
+
+              <div class="report__score">
+                <b>91</b><span>/ 100</span>
+                <p class="verdict verdict--ok">
+                  <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m5 12 5 5L20 7" /></svg>
+                  Authentic
+                </p>
+              </div>
+
+              <dl class="report__facts">
+                <div><dt>Document text</dt><dd>483 characters</dd></div>
+                <div><dt>Keystrokes</dt><dd>522</dd></div>
+                <div><dt>Typing time</dt><dd>1 min 57 s</dd></div>
+                <div><dt>Pauses for thought</dt><dd>8</dd></div>
+                <div><dt>Word searches</dt><dd>12</dd></div>
+                <div><dt>Immediate corrections</dt><dd>8</dd></div>
+                <div><dt>Large revisions</dt><dd>3</dd></div>
+                <div><dt>Pasted text</dt><dd>0 characters</dd></div>
+                <div><dt>Estimated share copied out</dt><dd>about 14%</dd></div>
+              </dl>
+            </div>
+
+            <div class="specimen__notes">
+              <h3>What it shows</h3>
+              <p>More than a quarter of the writing time (28%) goes into pauses for thought, and the text is reworked along the way. Everything came through the keyboard.</p>
+              <h3>What it does not say</h3>
+              <p>Neither that the text is good, nor who was at the keyboard. And 483 characters is little: for a real assignment, we recommend at least 1,500 to 2,000 characters.</p>
+              <h3>What the teacher does</h3>
+              <p>They mark the paper. The certificate calls for nothing more.</p>
+            </div>
+          </div>
+        </div>
+      </section>
+      <section class="section section--soft" id="59">
+        <div class="container">
+          <div class="section-head">
+            <h2 class="section-title">59 out of 100: the doubtful case</h2>
+            <p>A page copied out by hand from a source. It is the most useful example, because it has two readings.</p>
+          </div>
+
+          <div class="specimen">
+            <div class="report">
+              <div class="report__head">
+                <img src="/assets/img/logo-128.png" alt="" width="128" height="128" />
+                <div>
+                  <b>Illustrative example</b>
+                  <span>Specimen: linear copying out</span>
+                </div>
+              </div>
+
+              <div class="report__score">
+                <b>59</b><span>/ 100</span>
+                <p class="verdict verdict--warn">
+                  <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 7v6M12 17h.01" /></svg>
+                  Doubtful
+                </p>
+              </div>
+
+              <dl class="report__facts">
+                <div><dt>Document text</dt><dd>1,727 characters</dd></div>
+                <div><dt>Keystrokes</dt><dd>1,801</dd></div>
+                <div><dt>Typing time</dt><dd>9 min 33 s</dd></div>
+                <div><dt>Pauses for thought</dt><dd>8</dd></div>
+                <div><dt>Word searches</dt><dd>77</dd></div>
+                <div><dt>Immediate corrections</dt><dd>29</dd></div>
+                <div><dt>Large revisions</dt><dd>0</dd></div>
+                <div><dt>Pasted text</dt><dd>0 characters</dd></div>
+                <div><dt>Estimated share copied out</dt><dd>about 69%</dd></div>
+                <div><dt>Profile</dt><dd>Transcription</dd></div>
+              </dl>
+            </div>
+
+            <div class="specimen__notes">
+              <h3>What it shows</h3>
+              <p>The hand is human and nothing is pasted. But the text moves forward in one go: 5% of the time in pauses for thought, no large revision, and a large share estimated as copied out.</p>
+              <h3>What it does not say</h3>
+              <p>Where the text comes from. A student writing up their own draft produces exactly the same shape as a student copying out a page found elsewhere.</p>
+              <h3>What the teacher does</h3>
+              <p>They open a conversation, not an accusation: did you work from a draft? How did you build your outline? Can you rephrase this passage? The decision comes from the content and from that conversation, never from the score.</p>
+            </div>
+          </div>
+        </div>
+      </section>
+      <section class="section" id="17">
+        <div class="container">
+          <div class="section-head">
+            <h2 class="section-title">17 out of 100: a massive paste</h2>
+            <p>The same composition as the first, followed by a block of 1,900 characters that arrived all at once.</p>
+          </div>
+
+          <div class="specimen">
+            <div class="report">
+              <div class="report__head">
+                <img src="/assets/img/logo-128.png" alt="" width="128" height="128" />
+                <div>
+                  <b>Illustrative example</b>
+                  <span>Specimen: paste</span>
+                </div>
+              </div>
+
+              <div class="report__score">
+                <b>17</b><span>/ 100</span>
+                <p class="verdict verdict--danger">
+                  <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M18 6 6 18M6 6l12 12" /></svg>
+                  Alert
+                </p>
+              </div>
+
+              <dl class="report__facts">
+                <div><dt>Document text</dt><dd>2,383 characters</dd></div>
+                <div><dt>Typed text</dt><dd>483 characters</dd></div>
+                <div><dt>Pasted text</dt><dd>1,900 characters, in one go</dd></div>
+                <div><dt>Signal</dt><dd>Large part never typed</dd></div>
+              </dl>
+            </div>
+
+            <div class="specimen__notes">
+              <h3>What it shows</h3>
+              <p>What was typed was typed normally. But most of the document did not come through the keyboard, and the score drops accordingly.</p>
+              <h3>What it does not say</h3>
+              <p>What that block is. A long quotation, appendices or a passage written in other software arrive the same way.</p>
+              <h3>What the teacher does</h3>
+              <p>They look at the passage concerned, ask where it comes from, and follow the same fair-hearing approach before any decision.</p>
+            </div>
+          </div>
+        </div>
+      </section>
+      <section class="section section--bridge">
+        <div class="container">
+          <div class="cta-band">
+            <h2>Read your own certificates with us</h2>
+            <p>The pilot programme covers a real assignment, and we go through the certificates with your teachers.</p>
+            <div class="cta-band__actions">
+              <a class="btn btn--primary" href="/en/pilot-programme/">Discover the pilot programme</a>
+              <a class="btn btn--ghost" href="/en/method-and-limits/">Method and limits</a>
+            </div>
+          </div>
+        </div>
+      </section>
+    </main>
+
+    <footer class="site-footer">
+      <div class="container">
+        <div class="site-footer__grid">
+          <div class="site-footer__brand">
+            <p class="site-footer__mark">
+              <img src="/assets/img/logo-128.png" alt="" width="128" height="128" />
+              <b>Certimens</b>
+            </p>
+            <p>
+              The first certification infrastructure for human cognitive effort
+              in higher education.
+            </p>
+          </div>
+
+          <div>
+            <h2>Solutions by profile</h2>
+            <ul>
+              <li><a href="/en/#certification">Universities &amp; governance</a></li>
+              <li><a href="/en/teachers/">Teachers &amp; markers</a></li>
+              <li><a href="/en/students/">Student space</a></li>
+              <li><a href="/en/it-dpo/">IT &amp; DPO</a></li>
+              <li><a href="/en/pilot-programme/">University pilot programme</a></li>
+            </ul>
+          </div>
+
+          <div>
+            <h2>Product &amp; approach</h2>
+            <ul>
+              <li><a href="/en/#steps">How it works</a></li>
+              <li><a href="/en/#expertise">Our approach &amp; the Certimens score</a></li>
+              <li><a href="/en/method-and-limits/">Method and limits</a></li>
+              <li><a aria-current="page" href="/en/sample-certificate/">Annotated certificate</a></li>
+              <li><a href="/en/which-tool/">Which tool for which assignment</a></li>
+              <li><a href="/en/#security">Security, IT &amp; LTI architecture</a></li>
+              <li><a href="/en/#faq">FAQ</a></li>
+              <li><a href="/plugins/en/">Plugins</a></li>
+              <li><a href="https://monespace.certimens.fr/">Sign in to the dashboard</a></li>
+              <li><a href="/en/contact/">Contact</a></li>
+            </ul>
+          </div>
+
+          <div>
+            <h2>Legal &amp; compliance</h2>
+            <ul>
+              <li><a href="/en/legal-notice/">Legal notice</a></li>
+              <li><a href="/en/privacy-policy/">Privacy policy &amp; GDPR</a></li>
+              <li><a href="/en/accessibility/">Accessibility: partially compliant</a></li>
+              <li><a href="/en/site-map/">Site map</a></li>
+            </ul>
+          </div>
+        </div>
+
+        <div class="site-footer__bottom">
+          © 2027 Certimens – All rights reserved. Platform and data hosted in France, at OVHcloud.
+          · <a href="/exemple-de-certificat/" lang="fr" hreflang="fr">Version française</a>
+        </div>
+      </div>
+    </footer>
+
+    <!-- Données structurées (schema.org) : identité de l'éditeur et fil
+         d'Ariane, pour que la page soit rattachée à la marque dans les
+         résultats de recherche. -->
+    <script type="application/ld+json">
+      {
+        "@context": "https://schema.org",
+        "@graph": [
+          {
+            "@type": "Organization",
+            "@id": "https://certimens.fr/#organization",
+            "name": "Certimens",
+            "url": "https://certimens.fr/",
+            "logo": {
+              "@type": "ImageObject",
+              "@id": "https://certimens.fr/#logo",
+              "url": "https://certimens.fr/assets/img/logo.png",
+              "contentUrl": "https://certimens.fr/assets/img/logo.png",
+              "width": 300,
+              "height": 300,
+              "caption": "Certimens"
+            },
+            "image": {
+              "@id": "https://certimens.fr/#logo"
+            },
+            "description": "The first certification infrastructure for human cognitive effort in higher education.",
+            "email": "contact@certimens.fr",
+            "sameAs": [
+              "https://github.com/Certimens"
+            ],
+            "contactPoint": {
+              "@type": "ContactPoint",
+              "@id": "https://certimens.fr/#contact",
+              "contactType": "customer support",
+              "email": "contact@certimens.fr",
+              "availableLanguage": [
+                "fr",
+                "en"
+              ]
+            }
+          },
+          {
+            "@type": "WebSite",
+            "@id": "https://certimens.fr/#website",
+            "url": "https://certimens.fr/",
+            "name": "Certimens",
+            "description": "The first certification infrastructure for human cognitive effort in higher education.",
+            "publisher": {
+              "@id": "https://certimens.fr/#organization"
+            },
+            "inLanguage": [
+              "fr-FR",
+              "en-GB"
+            ]
+          },
+          {
+            "@type": "WebPage",
+            "@id": "https://certimens.fr/en/sample-certificate/#webpage",
+            "url": "https://certimens.fr/en/sample-certificate/",
+            "name": "Annotated certificate: three examples — Certimens",
+            "description": "Three illustrative certificates read line by line: 91, 59 and 17 out of 100. What they say, what they do not, and what the teacher does.",
+            "isPartOf": {
+              "@id": "https://certimens.fr/#website"
+            },
+            "about": {
+              "@id": "https://certimens.fr/#organization"
+            },
+            "primaryImageOfPage": {
+              "@id": "https://certimens.fr/#logo"
+            },
+            "inLanguage": "en-GB",
+            "breadcrumb": {
+              "@id": "https://certimens.fr/en/sample-certificate/#breadcrumb"
+            }
+          },
+          {
+            "@type": "BreadcrumbList",
+            "@id": "https://certimens.fr/en/sample-certificate/#breadcrumb",
+            "itemListElement": [
+              {
+                "@type": "ListItem",
+                "position": 1,
+                "name": "Home",
+                "item": "https://certimens.fr/en/"
+              },
+              {
+                "@type": "ListItem",
+                "position": 2,
+                "name": "Annotated certificate",
+                "item": "https://certimens.fr/en/sample-certificate/"
+              }
+            ]
+          }
+        ]
+      }
+    </script>
+
+    <script src="/assets/js/site.js" defer></script>
+  </body>
+</html>

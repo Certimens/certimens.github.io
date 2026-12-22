@@ -1,0 +1,544 @@
+<!DOCTYPE html>
+<html lang="fr">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta
+      http-equiv="Content-Security-Policy"
+      content="default-src 'self'; script-src 'self'; style-src 'self' 'sha256-fQT4kmMc0DsB3qda5YdwGhi+ce8TsBG8ZhtdNP/z5yw='; style-src-attr 'unsafe-inline'; img-src 'self' data:; font-src 'self'; connect-src 'self' https://monespace.certimens.fr; worker-src 'self' blob:; child-src 'self' blob:; form-action 'self' mailto:; base-uri 'self'; object-src 'none'"
+    />
+    <meta name="theme-color" content="#1E293B" />
+    <title>Quel outil pour quel devoir : agents et éditeur — Certimens</title>
+    <meta name="description" content="Les cinq agents et l'éditeur en ligne comparés : où ils mesurent, comment ils s'installent, ce qu'ils mesurent ou non, et si leur code est public." />
+    <link rel="canonical" href="https://certimens.fr/quel-outil/" />
+    <!-- Versions linguistiques. x-default renvoie vers le français : c'est la
+         langue par défaut du site ; certimens.com doit rediriger vers /en/ (voir le README). -->
+    <link rel="alternate" hreflang="fr" href="https://certimens.fr/quel-outil/" />
+    <link rel="alternate" hreflang="en" href="https://certimens.fr/en/which-tool/" />
+    <link rel="alternate" hreflang="x-default" href="https://certimens.fr/quel-outil/" />
+
+    <meta property="og:type" content="website" />
+    <meta property="og:site_name" content="Certimens" />
+    <meta property="og:locale" content="fr_FR" />
+    <meta property="og:locale:alternate" content="en_GB" />
+    <meta property="og:url" content="https://certimens.fr/quel-outil/" />
+    <meta property="og:title" content="Quel outil pour quel devoir : agents et éditeur — Certimens" />
+    <meta property="og:description" content="Les cinq agents et l'éditeur en ligne comparés : où ils mesurent, comment ils s'installent, ce qu'ils mesurent ou non, et si leur code est public." />
+    <meta property="og:image" content="https://certimens.fr/assets/img/og-fr.jpg" />
+    <meta property="og:image:width" content="1200" />
+    <meta property="og:image:height" content="630" />
+    <meta property="og:image:alt" content="Certimens — Certifier l’esprit, pas seulement le texte" />
+    <!-- Visuel de partage 1200×630, dans la langue de la page : « summary_large_image »
+         l'affiche en grand sur LinkedIn, X et les messageries. -->
+    <meta name="twitter:card" content="summary_large_image" />
+
+    <link rel="icon" href="/assets/img/favicon-32.png" sizes="32x32" />
+    <link rel="apple-touch-icon" href="/assets/img/apple-touch-icon.png" />
+
+    <link
+      rel="preload"
+      href="/assets/fonts/plus-jakarta-sans-latin-500-normal.woff2"
+      as="font"
+      type="font/woff2"
+      crossorigin
+    />
+    <link
+      rel="preload"
+      href="/assets/fonts/plus-jakarta-sans-latin-800-normal.woff2"
+      as="font"
+      type="font/woff2"
+      crossorigin
+    />
+    <link rel="stylesheet" href="/assets/css/style.css" />
+    <noscript><link rel="stylesheet" href="/assets/css/noscript.css" /></noscript>
+  </head>
+
+  <body>
+    <a class="skip-link" href="#main">Aller au contenu principal</a>
+
+    <header class="site-header">
+      <div class="container site-header__inner">
+        <a class="site-logo" href="/" aria-label="Certimens — accueil">
+          <img src="/assets/img/logo-128.png" alt="" width="128" height="128" />
+          <span class="site-logo__name">Certimens</span>
+        </a>
+
+        <nav class="site-nav" id="site-nav" aria-label="Navigation principale">
+          <ul>
+            <li class="nav-item">
+              <button
+                class="nav-menu__trigger"
+                type="button"
+                aria-expanded="false"
+                aria-controls="menu-solutions"
+              >
+                Solutions
+                <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m5 9 7 7 7-7" /></svg>
+              </button>
+              <ul class="nav-menu" id="menu-solutions">
+                <li>
+                  <a href="/#certification">
+                    <span class="nav-menu__ico">
+                      <svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 21h18M4 21V10l8-5 8 5v11M9 21v-6h6v6" /></svg>
+                    </span>
+                    <span class="nav-menu__txt">
+                      <b>Universités &amp; gouvernance</b>
+                      <span>Protéger la valeur de vos diplômes</span>
+                    </span>
+                  </a>
+                </li>
+                <li>
+                  <a href="/enseignants/">
+                    <span class="nav-menu__ico">
+                      <svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="2" y="4" width="20" height="13" rx="2" /><path d="M8 21h8M12 17v4M7 12l3-3 2.5 2.5L17 7" /></svg>
+                    </span>
+                    <span class="nav-menu__txt">
+                      <b>Enseignants &amp; correcteurs</b>
+                      <span>La preuve arrive avec la copie</span>
+                    </span>
+                  </a>
+                </li>
+                <li>
+                  <a href="/etudiants/">
+                    <span class="nav-menu__ico">
+                      <svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z" /><path d="m9 12 2 2 4-4" /></svg>
+                    </span>
+                    <span class="nav-menu__txt">
+                      <b>Étudiants</b>
+                      <span>Vos écrits restent les vôtres</span>
+                    </span>
+                  </a>
+                </li>
+                <li>
+                  <a href="/dsi-dpo/">
+                    <span class="nav-menu__ico">
+                      <svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3l7 3v5c0 4.5-3 8-7 10-4-2-7-5.5-7-10V6z" /><path d="m9 12 2 2 4-4" /></svg>
+                    </span>
+                    <span class="nav-menu__txt">
+                      <b>DSI &amp; DPO</b>
+                      <span>Flux, hébergement, conservation</span>
+                    </span>
+                  </a>
+                </li>
+                <li>
+                  <a href="/programme-pilote/">
+                    <span class="nav-menu__ico">
+                      <svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 22V3M5 4h13l-2.5 4L18 12H5" /></svg>
+                    </span>
+                    <span class="nav-menu__txt">
+                      <b>Programme pilote universitaire</b>
+                      <span>Déployer Certimens sur une première épreuve</span>
+                    </span>
+                  </a>
+                </li>
+              </ul>
+            </li>
+            <li><a href="/#expertise">Notre approche</a></li>
+            <li><a href="/plugins/">Plugins</a></li>
+            <li><a href="/contact/">Contact</a></li>
+          </ul>
+
+          <div class="nav-actions">
+            <a class="nav-actions__login" href="https://monespace.certimens.fr/">Connexion</a>
+            <a class="btn btn--primary btn--sm nav-actions__cta" href="/contact/">Demander une démo</a>
+          </div>
+        </nav>
+
+        <a class="site-lang" href="/en/which-tool/" lang="en" hreflang="en" aria-label="EN — Switch to English">EN</a>
+        <button
+          class="nav-toggle"
+          type="button"
+          aria-label="Ouvrir le menu"
+          aria-expanded="false"
+          aria-controls="site-nav"
+        >
+          <svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true">
+            <line x1="3" y1="6" x2="21" y2="6" />
+            <line x1="3" y1="12" x2="21" y2="12" />
+            <line x1="3" y1="18" x2="21" y2="18" />
+          </svg>
+        </button>
+      </div>
+    </header>
+
+    <main id="main">
+      <section class="page-hero">
+        <div class="container">
+          <span class="eyebrow">Agents et éditeur</span>
+          <h1>Quel outil<br />pour quel devoir&nbsp;?</h1>
+          <p>Cinq agents et un éditeur en ligne. L'étudiant garde son logiciel, ou écrit dans son navigateur sans rien installer.</p>
+        </div>
+      </section>
+      <section class="section" id="comparer">
+        <div class="container">
+          <div class="section-head">
+            <h2 class="section-title">Ce que chaque outil mesure</h2>
+            <p>Le score est toujours sur 100. Le certificat dit, sur chaque copie, ce que l'outil a pu mesurer.</p>
+          </div>
+
+          <table class="data-table" role="table">
+            <caption>Les cinq agents et l'éditeur en ligne</caption>
+            <thead role="rowgroup">
+              <tr role="row">
+                <th role="columnheader" scope="col">Outil</th>
+                <th role="columnheader" scope="col">Où il mesure</th>
+                <th role="columnheader" scope="col">Installation</th>
+                <th role="columnheader" scope="col">Ce qu'il mesure</th>
+                <th role="columnheader" scope="col">Ce qu'il ne mesure pas</th>
+                <th role="columnheader" scope="col">Code public</th>
+              </tr>
+            </thead>
+            <tbody role="rowgroup">
+              <tr role="row">
+                <th role="rowheader" scope="row">Éditeur en ligne</th>
+                <td role="cell" data-label="Où il mesure">L'espace Certimens, dans le navigateur&nbsp;; utilisable hors connexion</td>
+                <td role="cell" data-label="Installation">Aucune</td>
+                <td role="cell" data-label="Ce qu&#x27;il mesure">Les cinq dimensions, sur 100 points</td>
+                <td role="cell" data-label="Ce qu&#x27;il ne mesure pas">Aucune dimension manquante</td>
+                <td role="cell" data-label="Code public">Non</td>
+              </tr>
+              <tr role="row">
+                <th role="rowheader" scope="row">Extension de navigateur</th>
+                <td role="cell" data-label="Où il mesure">Google Docs, Word Online, Overleaf et les sites ajoutés par l'étudiant&nbsp;; Chrome, Edge, Firefox, Safari, Opera</td>
+                <td role="cell" data-label="Installation">Extension du navigateur</td>
+                <td role="cell" data-label="Ce qu&#x27;il mesure">Les cinq dimensions, sur 100 points</td>
+                <td role="cell" data-label="Ce qu&#x27;il ne mesure pas">Sur Overleaf, la taille du texte n'est pas relevée&nbsp;: moins de contrôles de cohérence</td>
+                <td role="cell" data-label="Code public">Oui</td>
+              </tr>
+              <tr role="row">
+                <th role="rowheader" scope="row">Complément Word</th>
+                <td role="cell" data-label="Où il mesure">Word pour Windows, pour Mac et sur le web</td>
+                <td role="cell" data-label="Installation">Complément Office</td>
+                <td role="cell" data-label="Ce qu&#x27;il mesure">Trois dimensions, sur 86 points ramenés sur 100</td>
+                <td role="cell" data-label="Ce qu&#x27;il ne mesure pas">L'irrégularité de la frappe, les courts silences et les sorties de la fenêtre</td>
+                <td role="cell" data-label="Code public">Oui</td>
+              </tr>
+              <tr role="row">
+                <th role="rowheader" scope="row">Extension LibreOffice</th>
+                <td role="cell" data-label="Où il mesure">LibreOffice Writer</td>
+                <td role="cell" data-label="Installation">Extension <code>.oxt</code></td>
+                <td role="cell" data-label="Ce qu&#x27;il mesure">Les cinq dimensions, sur 100 points</td>
+                <td role="cell" data-label="Ce qu&#x27;il ne mesure pas">Aucune dimension manquante</td>
+                <td role="cell" data-label="Code public">Oui</td>
+              </tr>
+              <tr role="row">
+                <th role="rowheader" scope="row">Extension Visual Studio Code</th>
+                <td role="cell" data-label="Où il mesure">Visual Studio Code, fichier par fichier</td>
+                <td role="cell" data-label="Installation">Extension <code>.vsix</code></td>
+                <td role="cell" data-label="Ce qu&#x27;il mesure">Les cinq dimensions, sur 100 points</td>
+                <td role="cell" data-label="Ce qu&#x27;il ne mesure pas">Aucune dimension manquante</td>
+                <td role="cell" data-label="Code public">Oui</td>
+              </tr>
+              <tr role="row">
+                <th role="rowheader" scope="row">Plugin JetBrains</th>
+                <td role="cell" data-label="Où il mesure">IntelliJ IDEA, PyCharm, WebStorm et les autres IDE JetBrains, fichier par fichier</td>
+                <td role="cell" data-label="Installation">Plugin de l'IDE</td>
+                <td role="cell" data-label="Ce qu&#x27;il mesure">Les cinq dimensions, sur 100 points</td>
+                <td role="cell" data-label="Ce qu&#x27;il ne mesure pas">Aucune dimension manquante</td>
+                <td role="cell" data-label="Code public">Oui</td>
+              </tr>
+            </tbody>
+          </table>
+
+          <p class="note-box">Le code des cinq agents est public&nbsp;: chacun peut lire ce qu'ils mesurent et ce qu'ils envoient sur <a href="https://github.com/Certimens/plugins" rel="noopener noreferrer" target="_blank">github.com/Certimens/plugins<span class="sr-only"> (nouvelle fenêtre)</span></a>. L'éditeur en ligne est servi par la plateforme, et son code n'est pas publié. Aucun de ces outils n'enregistre une touche ni un caractère tapé, seulement des compteurs.</p>
+
+          <p class="section-more">
+            <a class="btn btn--ghost" href="/plugins/">Voir l'installation de chaque agent</a>
+          </p>
+        </div>
+      </section>
+      <section class="section section--soft" id="choisir">
+        <div class="container">
+          <div class="section-head">
+            <h2 class="section-title">Choisir selon le devoir</h2>
+          </div>
+
+          <div class="grid-3">
+            <article class="card">
+              <h3>Un premier devoir</h3>
+              <p>L'éditeur en ligne&nbsp;: rien à installer, rien à autoriser, et une mesure complète.</p>
+            </article>
+            <article class="card">
+              <h3>Un mémoire ou un rapport</h3>
+              <p>Google Docs, Word Online, LibreOffice ou l'éditeur en ligne pour une mesure complète. Word reste parfaitement utilisable&nbsp;: le certificat dit sur quoi le score est établi.</p>
+            </article>
+            <article class="card">
+              <h3>Un document LaTeX</h3>
+              <p>Overleaf, avec l'extension de navigateur.</p>
+            </article>
+            <article class="card">
+              <h3>Un projet de code</h3>
+              <p>Visual Studio Code ou un IDE JetBrains&nbsp;: le projet est mesuré fichier par fichier.</p>
+            </article>
+            <article class="card">
+              <h3>Un poste verrouillé</h3>
+              <p>L'éditeur en ligne, dans le navigateur déjà présent.</p>
+            </article>
+            <article class="card">
+              <h3>Une mesure inadaptée</h3>
+              <p>Dictée vocale, handicap moteur&nbsp;: la mesure se désactive, sans raison à donner, plutôt que de changer d'outil.</p>
+            </article>
+          </div>
+        </div>
+      </section>
+      <section class="section" id="regles">
+        <div class="container container--narrow">
+          <div class="section-head">
+            <h2 class="section-title">Trois règles pratiques</h2>
+          </div>
+
+          <ul class="checklist">
+            <li><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m5 12 5 5L20 7" /></svg><span><strong>Un devoir, un outil.</strong> En changer reste possible, mais la couverture affichée devient celle de l'ensemble des séances</span></li>
+            <li><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m5 12 5 5L20 7" /></svg><span><strong>180 jours.</strong> Passé ce délai, l'agent demande à être reconnecté par un nouveau code court&nbsp;: prévenez les étudiants pour un mémoire de plus de six mois</span></li>
+            <li><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m5 12 5 5L20 7" /></svg><span><strong>L'agent d'abord, l'écriture ensuite.</strong> Rien n'est mesuré avant l'appairage&nbsp;: ce qui a été écrit avant apparaît comme un apport non tapé</span></li>
+          </ul>
+        </div>
+      </section>
+      <!-- Sources: engine/ui/src/exam.ts (EXAM_CAPABILITIES) for the first three
+           columns, plugins/docs/moteur.md (« L'énoncé d'un devoir ») for the last.
+           A sensor that learns to measure exits changes this table too. -->
+      <section class="section section--soft" id="epreuve">
+        <div class="container">
+          <div class="section-head">
+            <span class="eyebrow">Mode épreuve · bêta</span>
+            <h2 class="section-title">En épreuve, ce que chaque outil fait</h2>
+            <p>L'enseignant choisit les outils autorisés pour une épreuve. Seul l'éditeur en ligne applique ses règles&nbsp;; les agents mesurent, sans rien verrouiller.</p>
+          </div>
+
+          <table class="data-table" role="table">
+            <caption>Les règles d'une épreuve et l'énoncé, outil par outil</caption>
+            <thead role="rowgroup">
+              <tr role="row">
+                <th role="columnheader" scope="col">Outil</th>
+                <th role="columnheader" scope="col">Sortie de la copie</th>
+                <th role="columnheader" scope="col">Plein écran et second écran</th>
+                <th role="columnheader" scope="col">Collage venu d'ailleurs</th>
+                <th role="columnheader" scope="col">Énoncé et documents joints</th>
+              </tr>
+            </thead>
+            <tbody role="rowgroup">
+              <tr role="row">
+                <th role="rowheader" scope="row">Éditeur en ligne</th>
+                <td role="cell" data-label="Sortie de la copie">Inscrite au journal à l'instant, avec son heure&nbsp;; verrouille la copie si l'enseignant l'a choisi</td>
+                <td role="cell" data-label="Plein écran et second écran">Plein écran imposé si l'enseignant l'a choisi&nbsp;; second écran détecté dans Chrome et Edge seulement</td>
+                <td role="cell" data-label="Collage venu d&#x27;ailleurs">Refusé si l'enseignant l'a choisi, et inscrit au journal sans son contenu</td>
+                <td role="cell" data-label="Énoncé et documents joints">Panneau «&nbsp;Énoncé&nbsp;» à côté de la copie&nbsp;; un PDF ou une image s'affiche sur place, les autres fichiers se téléchargent</td>
+              </tr>
+              <tr role="row">
+                <th role="rowheader" scope="row">Extension de navigateur</th>
+                <td role="cell" data-label="Sortie de la copie">Comptée dans les mesures, lue après coup&nbsp;; ni journal, ni verrouillage</td>
+                <td role="cell" data-label="Plein écran et second écran">Ni imposé, ni détecté</td>
+                <td role="cell" data-label="Collage venu d&#x27;ailleurs">Compté dans les mesures, jamais refusé</td>
+                <td role="cell" data-label="Énoncé et documents joints">«&nbsp;Voir l'énoncé&nbsp;» dans la fenêtre de l'extension&nbsp;; un document joint se télécharge</td>
+              </tr>
+              <tr role="row">
+                <th role="rowheader" scope="row">Complément Word</th>
+                <td role="cell" data-label="Sortie de la copie">Non mesurée&nbsp;: Word ne signale pas les sorties de la fenêtre</td>
+                <td role="cell" data-label="Plein écran et second écran">Ni imposé, ni détecté</td>
+                <td role="cell" data-label="Collage venu d&#x27;ailleurs">Compté dans les mesures, jamais refusé</td>
+                <td role="cell" data-label="Énoncé et documents joints">«&nbsp;Voir l'énoncé&nbsp;» dans le volet&nbsp;; les documents joints y sont nommés et s'ouvrent depuis l'espace Certimens</td>
+              </tr>
+              <tr role="row">
+                <th role="rowheader" scope="row">Extension LibreOffice</th>
+                <td role="cell" data-label="Sortie de la copie">Comptée dans les mesures, lue après coup&nbsp;; ni journal, ni verrouillage</td>
+                <td role="cell" data-label="Plein écran et second écran">Ni imposé, ni détecté</td>
+                <td role="cell" data-label="Collage venu d&#x27;ailleurs">Compté dans les mesures, jamais refusé</td>
+                <td role="cell" data-label="Énoncé et documents joints">«&nbsp;Voir l'énoncé&nbsp;» ouvre une fenêtre qui reste à côté du document&nbsp;; un document joint s'ouvre dans la visionneuse du système</td>
+              </tr>
+              <tr role="row">
+                <th role="rowheader" scope="row">Extension Visual Studio Code</th>
+                <td role="cell" data-label="Sortie de la copie">Comptée dans les mesures, lue après coup&nbsp;; ni journal, ni verrouillage</td>
+                <td role="cell" data-label="Plein écran et second écran">Ni imposé, ni détecté</td>
+                <td role="cell" data-label="Collage venu d&#x27;ailleurs">Compté dans les mesures, jamais refusé</td>
+                <td role="cell" data-label="Énoncé et documents joints">La commande «&nbsp;Certimens&nbsp;: voir l'énoncé du devoir&nbsp;» l'ouvre à côté du fichier&nbsp;; un document joint s'ouvre dans la visionneuse du système</td>
+              </tr>
+              <tr role="row">
+                <th role="rowheader" scope="row">Plugin JetBrains</th>
+                <td role="cell" data-label="Sortie de la copie">Comptée dans les mesures, lue après coup&nbsp;; ni journal, ni verrouillage</td>
+                <td role="cell" data-label="Plein écran et second écran">Ni imposé, ni détecté</td>
+                <td role="cell" data-label="Collage venu d&#x27;ailleurs">Compté dans les mesures, jamais refusé</td>
+                <td role="cell" data-label="Énoncé et documents joints">«&nbsp;Certimens&nbsp;: voir l'énoncé du devoir&nbsp;», dans le menu Outils › Certimens&nbsp;; les documents joints y sont nommés et s'ouvrent depuis l'espace Certimens</td>
+              </tr>
+            </tbody>
+          </table>
+
+          <p>La durée, elle, vaut pour tous les outils&nbsp;: la fin du temps passée, une copie rendue sur l'épreuve n'est plus modifiable, quel que soit l'outil qui l'a écrite. Une écriture qui déborde du temps, ou faite avec un outil que l'épreuve n'autorise pas, est signalée à la personne qui évalue&nbsp;; ces constats n'entrent pas dans le score.</p>
+
+          <p class="note-box">Le mode épreuve est le relevé d'une épreuve surveillée en salle, pas un navigateur verrouillé&nbsp;: aucun de ces outils ne verrouille le poste, n'utilise de caméra ni ne détecte l'usage d'une IA, et un téléphone posé à côté du clavier échappe à tous. Les réglages de l'enseignant sont décrits sur la page <a href="/enseignants/#epreuve">Enseignants &amp; correcteurs</a>.</p>
+        </div>
+      </section>
+      <section class="section section--bridge">
+        <div class="container">
+          <div class="cta-band">
+            <h2>Un doute sur l'outil de vos étudiants&nbsp;?</h2>
+            <p>Dites-nous dans quoi ils écrivent&nbsp;: nous vous disons ce qui y sera mesuré.</p>
+            <div class="cta-band__actions">
+              <a class="btn btn--primary" href="/contact/">Nous écrire</a>
+              <a class="btn btn--ghost" href="/methode-et-limites/">Méthode et limites</a>
+            </div>
+          </div>
+        </div>
+      </section>
+    </main>
+
+    <footer class="site-footer">
+      <div class="container">
+        <div class="site-footer__grid">
+          <div class="site-footer__brand">
+            <p class="site-footer__mark">
+              <img src="/assets/img/logo-128.png" alt="" width="128" height="128" />
+              <b>Certimens</b>
+            </p>
+            <p>
+              La première infrastructure de certification de l'effort cognitif
+              humain pour l'enseignement supérieur.
+            </p>
+          </div>
+
+          <div>
+            <h2>Solutions par profil</h2>
+            <ul>
+              <li><a href="/#certification">Universités &amp; gouvernance</a></li>
+              <li><a href="/enseignants/">Enseignants &amp; correcteurs</a></li>
+              <li><a href="/etudiants/">Espace étudiants</a></li>
+              <li><a href="/dsi-dpo/">DSI &amp; DPO</a></li>
+              <li><a href="/programme-pilote/">Programme pilote universitaire</a></li>
+            </ul>
+          </div>
+
+          <div>
+            <h2>Produit &amp; approche</h2>
+            <ul>
+              <li><a href="/#etapes">Comment ça marche</a></li>
+              <li><a href="/#expertise">Notre approche &amp; le score Certimens</a></li>
+              <li><a href="/methode-et-limites/">Méthode et limites</a></li>
+              <li><a href="/exemple-de-certificat/">Certificat commenté</a></li>
+              <li><a aria-current="page" href="/quel-outil/">Quel outil pour quel devoir</a></li>
+              <li><a href="/#securite">Sécurité, DSI &amp; architecture LTI</a></li>
+              <li><a href="/#faq">Questions fréquentes</a></li>
+              <li><a href="/plugins/">Plugins</a></li>
+              <li><a href="https://monespace.certimens.fr/">Connexion au tableau de bord</a></li>
+              <li><a href="/contact/">Contact</a></li>
+            </ul>
+          </div>
+
+          <div>
+            <h2>Légal &amp; conformité</h2>
+            <ul>
+              <li><a href="/mentions-legales/">Mentions légales</a></li>
+              <li>
+                <a href="/politique-de-confidentialite/">
+                  Politique de confidentialité &amp; RGPD
+                </a>
+              </li>
+              <li><a href="/accessibilite/">Accessibilité&nbsp;: partiellement conforme</a></li>
+              <li><a href="/plan-du-site/">Plan du site</a></li>
+            </ul>
+          </div>
+        </div>
+
+        <div class="site-footer__bottom">
+          © 2027 Certimens – Tous droits réservés. Plateforme et données hébergées en France, chez OVHcloud. · <a href="/en/which-tool/" lang="en" hreflang="en">English version</a>
+        </div>
+      </div>
+    </footer>
+
+    <!-- Données structurées (schema.org) : identité de l'éditeur et fil
+         d'Ariane, pour que la page soit rattachée à la marque dans les
+         résultats de recherche. -->
+    <script type="application/ld+json">
+      {
+        "@context": "https://schema.org",
+        "@graph": [
+          {
+            "@type": "Organization",
+            "@id": "https://certimens.fr/#organization",
+            "name": "Certimens",
+            "url": "https://certimens.fr/",
+            "logo": {
+              "@type": "ImageObject",
+              "@id": "https://certimens.fr/#logo",
+              "url": "https://certimens.fr/assets/img/logo.png",
+              "contentUrl": "https://certimens.fr/assets/img/logo.png",
+              "width": 300,
+              "height": 300,
+              "caption": "Certimens"
+            },
+            "image": {
+              "@id": "https://certimens.fr/#logo"
+            },
+            "description": "La première infrastructure de certification de l'effort cognitif humain pour l'enseignement supérieur.",
+            "email": "contact@certimens.fr",
+            "sameAs": [
+              "https://github.com/Certimens"
+            ],
+            "contactPoint": {
+              "@type": "ContactPoint",
+              "@id": "https://certimens.fr/#contact",
+              "contactType": "customer support",
+              "email": "contact@certimens.fr",
+              "availableLanguage": [
+                "fr",
+                "en"
+              ]
+            }
+          },
+          {
+            "@type": "WebSite",
+            "@id": "https://certimens.fr/#website",
+            "url": "https://certimens.fr/",
+            "name": "Certimens",
+            "description": "La première infrastructure de certification de l'effort cognitif humain pour l'enseignement supérieur.",
+            "publisher": {
+              "@id": "https://certimens.fr/#organization"
+            },
+            "inLanguage": [
+              "fr-FR",
+              "en-GB"
+            ]
+          },
+          {
+            "@type": "WebPage",
+            "@id": "https://certimens.fr/quel-outil/#webpage",
+            "url": "https://certimens.fr/quel-outil/",
+            "name": "Quel outil pour quel devoir : agents et éditeur — Certimens",
+            "description": "Les cinq agents et l'éditeur en ligne comparés : où ils mesurent, comment ils s'installent, ce qu'ils mesurent ou non, et si leur code est public.",
+            "isPartOf": {
+              "@id": "https://certimens.fr/#website"
+            },
+            "about": {
+              "@id": "https://certimens.fr/#organization"
+            },
+            "primaryImageOfPage": {
+              "@id": "https://certimens.fr/#logo"
+            },
+            "inLanguage": "fr-FR",
+            "breadcrumb": {
+              "@id": "https://certimens.fr/quel-outil/#breadcrumb"
+            }
+          },
+          {
+            "@type": "BreadcrumbList",
+            "@id": "https://certimens.fr/quel-outil/#breadcrumb",
+            "itemListElement": [
+              {
+                "@type": "ListItem",
+                "position": 1,
+                "name": "Accueil",
+                "item": "https://certimens.fr/"
+              },
+              {
+                "@type": "ListItem",
+                "position": 2,
+                "name": "Quel outil pour quel devoir",
+                "item": "https://certimens.fr/quel-outil/"
+              }
+            ]
+          }
+        ]
+      }
+    </script>
+
+    <script src="/assets/js/site.js" defer></script>
+  </body>
+</html>

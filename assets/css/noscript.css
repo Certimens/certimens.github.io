@@ -1,0 +1,47 @@
+/* Loaded from a <noscript> only: what the pages need when JavaScript is off.
+
+   The « Solutions » panel and the mobile drawer are both opened by
+   assets/js/site.js. Without it the panel could not be opened, and under
+   980 px the whole navigation was out of reach behind a burger that did
+   nothing. */
+
+.nav-item:hover > .nav-menu,
+.nav-item:focus-within > .nav-menu {
+  display: block;
+}
+
+/* Bridges the gap between the trigger and its panel, which the script covers
+   with a delay. */
+.nav-menu {
+  top: 100%;
+}
+
+/* These buttons copy to the clipboard: they do nothing without the script. */
+[data-copy-address] {
+  display: none;
+}
+
+@media (max-width: 61.25em) {
+  .nav-toggle {
+    display: none;
+  }
+
+  .site-header,
+  .site-nav {
+    position: static;
+  }
+
+  .site-header__inner {
+    flex-wrap: wrap;
+  }
+
+  .site-nav {
+    display: flex;
+    order: 1;
+    flex-basis: 100%;
+    max-height: none;
+    border-bottom: 0;
+    box-shadow: none;
+    padding: 0 0 20px;
+  }
+}
